@@ -72,6 +72,15 @@ msgstr "Image À Propos"
 msgid "About Secondary Image"
 msgstr "Image Secondaire À Propos"
 
+msgid "Studio Image"
+msgstr "Image Studio"
+
+msgid "Studio Secondary Image"
+msgstr "Image Secondaire Studio"
+
+msgid "Studio Third Image"
+msgstr "Troisième Image Studio"
+
 msgid "No image selected"
 msgstr "Aucune image sélectionnée"
 

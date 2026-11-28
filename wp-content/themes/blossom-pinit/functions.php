@@ -990,8 +990,14 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
         'lashlift_after_2_url'      => '',
         'about_image_url'           => '',
         'about_secondary_image_url' => '',
+        'studio_image_url'          => '',
+        'studio_secondary_image_url' => '',
+        'studio_third_image_url'    => '',
     );
     $data = wp_parse_args( $args, $defaults );
+    $studio_image_url = ! empty( $data['studio_image_url'] ) ? $data['studio_image_url'] : $data['about_image_url'];
+    $studio_secondary_image_url = ! empty( $data['studio_secondary_image_url'] ) ? $data['studio_secondary_image_url'] : $data['about_secondary_image_url'];
+    $studio_third_image_url = ! empty( $data['studio_third_image_url'] ) ? $data['studio_third_image_url'] : $studio_secondary_image_url;
     ?>
     <section class="promo-work-intro" aria-label="<?php the_text( 'my_work_section_aria' ); ?>">
         <hr class="promo-work-divider" aria-hidden="true">
@@ -1145,18 +1151,26 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
         <div class="promo-about-content promo-about-content-reverse">
             <p class="promo-about-text"><?php the_text( 'studio_desc' ); ?></p>
             <figure class="promo-about-photo">
-                <?php if ( $data['about_image_url'] ) : ?>
-                    <img src="<?php echo esc_url( $data['about_image_url'] ); ?>" alt="<?php the_text( 'studio_alt' ); ?>" loading="lazy">
+                <?php if ( $studio_image_url ) : ?>
+                    <img src="<?php echo esc_url( $studio_image_url ); ?>" alt="<?php the_text( 'studio_alt' ); ?>" loading="lazy">
                 <?php endif; ?>
             </figure>
         </div>
         <div class="promo-about-content">
             <figure class="promo-about-photo promo-about-photo-landscape">
-                <?php if ( $data['about_secondary_image_url'] ) : ?>
-                    <img src="<?php echo esc_url( $data['about_secondary_image_url'] ); ?>" alt="Le studio intérieur" loading="lazy">
+                <?php if ( $studio_secondary_image_url ) : ?>
+                    <img src="<?php echo esc_url( $studio_secondary_image_url ); ?>" alt="Le studio intérieur" loading="lazy">
                 <?php endif; ?>
             </figure>
             <p class="promo-about-text">Murs de brique, haut plafonds, sofa. Ici c'est un safe space où vous pouvez communiquer avec aise ce que vous voulez et ce que vous je voulez pas.</p>
+        </div>
+        <div class="promo-about-content promo-about-content-reverse">
+            <p class="promo-about-text">On avance à votre rythme. Les pauses sont toujours les bienvenues et il n’y a aucune pression. Je veux que vous vous sentiez à l’aise, accueillie et libre d’être vous-même.</p>
+            <figure class="promo-about-photo promo-about-photo-landscape">
+                <?php if ( $studio_third_image_url ) : ?>
+                    <img src="<?php echo esc_url( $studio_third_image_url ); ?>" alt="Le studio intérieur" loading="lazy">
+                <?php endif; ?>
+            </figure>
         </div>
     </section>
 

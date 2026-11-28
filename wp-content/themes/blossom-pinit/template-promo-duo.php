@@ -63,6 +63,9 @@ while ( have_posts() ) :
     $lashlift_after_2_url  = $resolve_promo_photo_url( 'lashlift_after_2_url', '_promo_duo_lashlift_after_2_image', $lashlift_image_url );
     $about_image_url       = $resolve_promo_photo_url( 'about_image_url', '_promo_duo_about_image', $hero_image_url );
     $about_secondary_image_url = $resolve_promo_photo_url( 'about_secondary_image_url', '_promo_duo_about_secondary_image', $about_image_url );
+    $studio_image_url      = $resolve_promo_photo_url( 'studio_image_url', '_promo_duo_studio_image', $about_image_url );
+    $studio_secondary_image_url = $resolve_promo_photo_url( 'studio_secondary_image_url', '_promo_duo_studio_secondary_image', $about_secondary_image_url );
+    $studio_third_image_url = $resolve_promo_photo_url( 'studio_third_image_url', '_promo_duo_studio_third_image', $studio_secondary_image_url );
     ?>
 
     <?php
@@ -1104,6 +1107,9 @@ while ( have_posts() ) :
                     'lashlift_after_2_url'      => $lashlift_after_2_url,
                     'about_image_url'           => $about_image_url,
                     'about_secondary_image_url' => $about_secondary_image_url,
+                    'studio_image_url'          => $studio_image_url,
+                    'studio_secondary_image_url' => $studio_secondary_image_url,
+                    'studio_third_image_url'    => $studio_third_image_url,
                 )
             );
             ?>

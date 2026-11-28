@@ -120,6 +120,9 @@ class Blossom_Pinit_Photo_Manager {
 			'lashlift_after_2_url'      => __( 'Lashlift After 2', 'blossom-pinit-photo-manager' ),
 			'about_image_url'           => __( 'About Image', 'blossom-pinit-photo-manager' ),
 			'about_secondary_image_url' => __( 'About Secondary Image', 'blossom-pinit-photo-manager' ),
+			'studio_image_url'          => __( 'Studio Image', 'blossom-pinit-photo-manager' ),
+			'studio_secondary_image_url' => __( 'Studio Secondary Image', 'blossom-pinit-photo-manager' ),
+			'studio_third_image_url'    => __( 'Studio Third Image', 'blossom-pinit-photo-manager' ),
 		);
 
 		foreach ( $slots as $key => $label ) {

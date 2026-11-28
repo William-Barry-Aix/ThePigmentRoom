@@ -4,12 +4,12 @@
 
 Un plugin WordPress qui permet de gérer facilement l'upload et la sélection des photos pour la section de promo duo de Blossom Pinit. 
 
-Vous pouvez ajouter des photos pour les 16 emplacements différents utilisés par la fonction `blossom_pinit_render_promo_duo_landing_tail`.
+Vous pouvez ajouter des photos pour les 20 emplacements différents utilisés par la fonction `blossom_pinit_render_promo_duo_landing_tail`.
 
 ## Features
 
 ✅ Interface intuitive pour gérer les photos
-✅ Support pour 16 emplacements de photos différents
+✅ Support pour 20 emplacements de photos différents
 ✅ Upload direct via la librairie WordPress Media
 ✅ Prévisualisation des photos
 ✅ Suppression facile des photos
@@ -27,11 +27,12 @@ Vous pouvez ajouter des photos pour les 16 emplacements différents utilisés pa
 ### Via le Dashboard WordPress
 
 1. Allez sur **Pinit Photos** dans le menu d'administration
-2. Vous verrez 16 emplacements de photos à remplir:
+2. Vous verrez 20 emplacements de photos à remplir:
    - Lipblush Before/After
    - Work Row 1-6 (différents formats)
    - Lashlift Before/After (2 séries)
    - About Images
+   - Studio Images
 
 3. Pour chaque emplacement:
    - Cliquez sur **"Upload Photo"** pour ajouter une photo
@@ -87,6 +88,9 @@ $photo_url = blossom_pinit_resolve_image_with_plugin(
 | `lashlift_after_2_url` | Lashlift Après 2 |
 | `about_image_url` | Image À Propos |
 | `about_secondary_image_url` | Image Secondaire À Propos |
+| `studio_image_url` | Image Studio |
+| `studio_secondary_image_url` | Image Secondaire Studio |
+| `studio_third_image_url` | Troisième Image Studio |
 
 ## Accès à l'API du Plugin
 
