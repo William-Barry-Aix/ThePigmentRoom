@@ -1,0 +1,74 @@
+/**
+ * INTEGRATION GUIDE: How to integrate Blossom Pinit Photo Manager with template-promo-duo.php
+ * 
+ * To use the photos managed by the Blossom Pinit Photo Manager plugin,
+ * modify your template-promo-duo.php file at the beginning of the loop.
+ */
+
+// BEFORE: Original code in template-promo-duo.php (around line 15-50)
+// 
+// $resolve_image_url = static function ( $meta_key, $fallback = '' ) {
+//     $value = get_post_meta( get_the_ID(), $meta_key, true );
+//     // ... etc
+// };
+// 
+// $hero_image_url     = $resolve_image_url( '_promo_duo_hero_image', $hero_fallback );
+// $lipblush_before_url = $resolve_image_url( '_promo_duo_lipblush_before_image', $lipblush_image_url );
+// 
+// AFTER: Modify to include plugin photos with fallback
+//
+// $resolve_image_url = static function ( $meta_key, $fallback = '' ) {
+//     $value = get_post_meta( get_the_ID(), $meta_key, true );
+//     // ... existing code ...
+//     return $fallback;
+// };
+// 
+// // ADDED: Get photos from plugin if available
+// $plugin_photos = function_exists( 'blossom_pinit_get_photos' ) 
+//     ? blossom_pinit_get_photos() 
+//     : array();
+// 
+// $hero_image_url     = $resolve_image_url( '_promo_duo_hero_image', $hero_fallback );
+// 
+// // Plugin photos override - check plugin first, then fall back to post meta
+// $lipblush_before_url = ! empty( $plugin_photos['lipblush_before_url'] ) 
+//     ? $plugin_photos['lipblush_before_url'] 
+//     : $resolve_image_url( '_promo_duo_lipblush_before_image', $lipblush_image_url );
+// 
+// $lipblush_after_url = ! empty( $plugin_photos['lipblush_after_url'] ) 
+//     ? $plugin_photos['lipblush_after_url'] 
+//     : $resolve_image_url( '_promo_duo_lipblush_after_image', $lipblush_image_url );
+// 
+// // Apply the same pattern for all other image URLs...
+// $work_row1_left_url  = ! empty( $plugin_photos['work_row1_left_url'] ) 
+//     ? $plugin_photos['work_row1_left_url'] 
+//     : $resolve_image_url( '_promo_duo_work_row1_left', $lipblush_image_url );
+// 
+// // ... continue for all image URLs ...
+
+/**
+ * Quick Template Modification Code
+ * 
+ * Copy and paste this after the $resolve_image_url definition in template-promo-duo.php:
+ */
+
+// Get photos from Blossom Pinit Photo Manager plugin
+$plugin_photos = function_exists( 'blossom_pinit_get_photos' ) 
+	? blossom_pinit_get_photos() 
+	: array();
+
+// Helper function to get image with plugin override
+$get_image_url = static function ( $plugin_key, $meta_key, $fallback = '' ) use ( $plugin_photos, $resolve_image_url ) {
+	if ( ! empty( $plugin_photos[ $plugin_key ] ) ) {
+		return $plugin_photos[ $plugin_key ];
+	}
+	return $resolve_image_url( $meta_key, $fallback );
+};
+
+// Now use $get_image_url() instead of $resolve_image_url() for promo images:
+// 
+// Example:
+// $lipblush_before_url = $get_image_url( 'lipblush_before_url', '_promo_duo_lipblush_before_image', $lipblush_image_url );
+// $lipblush_after_url  = $get_image_url( 'lipblush_after_url', '_promo_duo_lipblush_after_image', $lipblush_image_url );
+// $work_row1_left_url  = $get_image_url( 'work_row1_left_url', '_promo_duo_work_row1_left', $lipblush_image_url );
+// ... and so on for all image URLs

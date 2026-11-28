@@ -1,0 +1,115 @@
+# Translation file for Blossom Pinit Photo Manager
+# French translations
+
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr_CA\n"
+
+msgid "Blossom Pinit Photos"
+msgstr "Photos Blossom Pinit"
+
+msgid "Pinit Photos"
+msgstr "Photos Pinit"
+
+msgid "Manage and upload photos for the Blossom Pinit promo duo section"
+msgstr "Gérez et uploadez des photos pour la section promo duo de Blossom Pinit"
+
+msgid "Blossom Pinit Photo Manager"
+msgstr "Gestionnaire de Photos Blossom Pinit"
+
+msgid "Photo Slots"
+msgstr "Emplacements de Photos"
+
+msgid "Lipblush Before"
+msgstr "Lipblush Avant"
+
+msgid "Lipblush After"
+msgstr "Lipblush Après"
+
+msgid "Work Row 1 Left"
+msgstr "Galerie Lipblush - Gauche 1"
+
+msgid "Work Row 1 Right"
+msgstr "Galerie Lipblush - Droite 1"
+
+msgid "Work Row 2 Wide"
+msgstr "Galerie Lipblush - Large"
+
+msgid "Work Row 3 Left"
+msgstr "Galerie Lipblush - Gauche 2"
+
+msgid "Work Row 3 Right"
+msgstr "Galerie Lipblush - Droite 2"
+
+msgid "Work Row 4 Left"
+msgstr "Galerie Lipblush - Gauche 3"
+
+msgid "Work Row 4 Right"
+msgstr "Galerie Lipblush - Droite 3"
+
+msgid "Work Row 5 Square"
+msgstr "Galerie Lipblush - Carré"
+
+msgid "Work Row 6 Portrait"
+msgstr "Galerie Lipblush - Portrait"
+
+msgid "Lashlift Before 1"
+msgstr "Lashlift Avant 1"
+
+msgid "Lashlift After 1"
+msgstr "Lashlift Après 1"
+
+msgid "Lashlift Before 2"
+msgstr "Lashlift Avant 2"
+
+msgid "Lashlift After 2"
+msgstr "Lashlift Après 2"
+
+msgid "About Image"
+msgstr "Image À Propos"
+
+msgid "About Secondary Image"
+msgstr "Image Secondaire À Propos"
+
+msgid "No image selected"
+msgstr "Aucune image sélectionnée"
+
+msgid "Upload Photo"
+msgstr "Uploader une Photo"
+
+msgid "Change"
+msgstr "Changer"
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "Permission denied"
+msgstr "Permission refusée"
+
+msgid "No file uploaded"
+msgstr "Aucun fichier uploadé"
+
+msgid "Missing required parameters"
+msgstr "Paramètres requis manquants"
+
+msgid "Photo saved successfully"
+msgstr "Photo enregistrée avec succès"
+
+msgid "Photo removed successfully"
+msgstr "Photo supprimée avec succès"
+
+msgid "Missing slot parameter"
+msgstr "Paramètre slot manquant"
+
+msgid "An error occurred"
+msgstr "Une erreur s'est produite"
+
+msgid "You do not have permission to access this page."
+msgstr "Vous n'avez pas la permission d'accéder à cette page."
+
+msgid "Select Photo"
+msgstr "Sélectionner une Photo"
+
+msgid "Use Photo"
+msgstr "Utiliser la Photo"

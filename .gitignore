@@ -11,3 +11,9 @@
 !/wp-content/themes/blossom-pin/**
 !/wp-content/themes/blossom-pinit/
 !/wp-content/themes/blossom-pinit/**
+
+# Keep the Blossom Pinit photo manager MU plugin tracked.
+!/wp-content/mu-plugins/
+!/wp-content/mu-plugins/blossom-pinit-photo-manager.php
+!/wp-content/mu-plugins/blossom-pinit-photo-manager/
+!/wp-content/mu-plugins/blossom-pinit-photo-manager/**
