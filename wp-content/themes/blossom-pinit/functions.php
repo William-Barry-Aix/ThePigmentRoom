@@ -967,6 +967,235 @@ function blossom_pinit_google_map_section() {
     <?php
 }
 add_action( 'blossom_pin_after_header', 'blossom_pinit_google_map_section', 20 );
+
+function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
+    $defaults = array(
+        'lipblush_before_url'       => '',
+        'lipblush_after_url'        => '',
+        'work_row1_left_url'        => '',
+        'work_row1_right_url'       => '',
+        'work_row2_wide_url'        => '',
+        'work_row3_left_url'        => '',
+        'work_row3_right_url'       => '',
+        'work_row4_left_url'        => '',
+        'work_row4_right_url'       => '',
+        'work_row5_square_url'      => '',
+        'work_row6_portrait_url'    => '',
+        'lashlift_before_1_url'     => '',
+        'lashlift_after_1_url'      => '',
+        'lashlift_before_2_url'     => '',
+        'lashlift_after_2_url'      => '',
+        'about_image_url'           => '',
+        'about_secondary_image_url' => '',
+    );
+    $data = wp_parse_args( $args, $defaults );
+    ?>
+    <section class="promo-work-intro" aria-label="Section mon travail">
+        <hr class="promo-work-divider" aria-hidden="true">
+        <h2 class="promo-work-title">MON TRAVAIL</h2>
+        <p class="promo-work-subtitle">ET QUELQUES AVANT/APRÈS</p>
+        <p class="promo-work-tagline">DES RÉSULTATS NATURELS, QUI VOUS RESSEMBLENT</p>
+        <hr class="promo-work-divider" aria-hidden="true">
+        <div class="promo-work-row promo-work-row-lip" aria-label="Sous-section lipblush">
+            <h3 class="promo-work-row-title">lipblush</h3>
+            <p class="promo-work-row-text">des lèvres sublimées au naturel</p>
+            <span class="promo-work-row-separator" aria-hidden="true"></span>
+        </div>
+        <div class="promo-work-gallery" aria-label="Lipblush avant après">
+            <figure class="promo-work-shot">
+                <span class="promo-work-badge promo-work-badge-left">Avant</span>
+                <?php if ( $data['lipblush_before_url'] ) : ?>
+                    <img src="<?php echo esc_url( $data['lipblush_before_url'] ); ?>" alt="Lipblush avant" loading="lazy">
+                <?php endif; ?>
+            </figure>
+            <figure class="promo-work-shot">
+                <span class="promo-work-badge promo-work-badge-right">Après</span>
+                <?php if ( $data['lipblush_after_url'] ) : ?>
+                    <img src="<?php echo esc_url( $data['lipblush_after_url'] ); ?>" alt="Lipblush après" loading="lazy">
+                <?php endif; ?>
+            </figure>
+        </div>
+        <div class="promo-work-lines" aria-label="Galerie lipblush complémentaire">
+            <div class="promo-work-line two-portrait">
+                <figure class="promo-work-line-shot">
+                    <?php if ( $data['work_row1_left_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['work_row1_left_url'] ); ?>" alt="Lipblush résultat portrait 1" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+                <figure class="promo-work-line-shot">
+                    <?php if ( $data['work_row1_right_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['work_row1_right_url'] ); ?>" alt="Lipblush résultat portrait 2" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+            </div>
+            <div class="promo-work-line one-landscape">
+                <figure class="promo-work-line-shot">
+                    <?php if ( $data['work_row2_wide_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['work_row2_wide_url'] ); ?>" alt="Lipblush résultat paysage" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+            </div>
+            <div class="promo-work-line two-portrait">
+                <figure class="promo-work-line-shot">
+                    <?php if ( $data['work_row3_left_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['work_row3_left_url'] ); ?>" alt="Lipblush résultat portrait 3" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+                <figure class="promo-work-line-shot">
+                    <?php if ( $data['work_row3_right_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['work_row3_right_url'] ); ?>" alt="Lipblush résultat portrait 4" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+            </div>
+            <div class="promo-work-line two-portrait">
+                <figure class="promo-work-line-shot">
+                    <?php if ( $data['work_row4_left_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['work_row4_left_url'] ); ?>" alt="Lipblush résultat portrait 5" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+                <figure class="promo-work-line-shot">
+                    <?php if ( $data['work_row4_right_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['work_row4_right_url'] ); ?>" alt="Lipblush résultat portrait 6" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+            </div>
+            <div class="promo-work-line one-square">
+                <figure class="promo-work-line-shot">
+                    <?php if ( $data['work_row5_square_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['work_row5_square_url'] ); ?>" alt="Lipblush résultat carré" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+            </div>
+            <div class="promo-work-line one-portrait">
+                <figure class="promo-work-line-shot">
+                    <?php if ( $data['work_row6_portrait_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['work_row6_portrait_url'] ); ?>" alt="Lipblush résultat portrait final" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+            </div>
+        </div>
+        <div class="promo-work-row promo-work-row-lash" aria-label="Sous-section lash lift coréen">
+            <h3 class="promo-work-row-title">Lash lift coréen</h3>
+            <p class="promo-work-row-text">un regard plus ouvert et expressif</p>
+            <span class="promo-work-row-separator" aria-hidden="true"></span>
+        </div>
+        <p class="promo-work-row-subtext promo-work-row-subtext-below">+Teinture de cils</p>
+        <div class="promo-work-lines" aria-label="Lash lift coréen avant après">
+            <div class="promo-work-line two-landscape-small">
+                <figure class="promo-work-line-shot">
+                    <span class="promo-work-badge promo-work-badge-left">Avant</span>
+                    <?php if ( $data['lashlift_before_1_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['lashlift_before_1_url'] ); ?>" alt="Lash lift coréen avant 1" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+                <figure class="promo-work-line-shot">
+                    <span class="promo-work-badge promo-work-badge-right">Après</span>
+                    <?php if ( $data['lashlift_after_1_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['lashlift_after_1_url'] ); ?>" alt="Lash lift coréen après 1" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+            </div>
+            <div class="promo-work-line two-landscape-small">
+                <figure class="promo-work-line-shot">
+                    <span class="promo-work-badge promo-work-badge-left">Avant</span>
+                    <?php if ( $data['lashlift_before_2_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['lashlift_before_2_url'] ); ?>" alt="Lash lift coréen avant 2" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+                <figure class="promo-work-line-shot">
+                    <span class="promo-work-badge promo-work-badge-right">Après</span>
+                    <?php if ( $data['lashlift_after_2_url'] ) : ?>
+                        <img src="<?php echo esc_url( $data['lashlift_after_2_url'] ); ?>" alt="Lash lift coréen après 2" loading="lazy">
+                    <?php endif; ?>
+                </figure>
+            </div>
+        </div>
+        <a class="promo-work-cta" href="<?php echo esc_url( home_url( '/reservation/' ) ); ?>">Rendez-vous</a>
+    </section>
+
+    <section class="promo-work-intro" aria-label="Section à propos de moi">
+        <hr class="promo-work-divider" aria-hidden="true">
+        <h2 class="promo-work-title">À PROPOS DE MOI</h2>
+        <hr class="promo-work-divider" aria-hidden="true">
+        <div class="promo-about-content">
+            <figure class="promo-about-photo">
+                <?php if ( $data['about_image_url'] ) : ?>
+                    <img src="<?php echo esc_url( $data['about_image_url'] ); ?>" alt="Portrait de Lisa" loading="lazy">
+                <?php endif; ?>
+            </figure>
+            <p class="promo-about-text">Moi c’est Lisa, passionnée par la beauté, j’aime aider les femmes à se sentir bien dans leur peau. À travers le Lip Blush et le Lash Lift, mon but est de mettre en valeur votre beauté naturelle.</p>
+        </div>
+        <div class="promo-about-content promo-about-content-reverse">
+            <p class="promo-about-text">J’accorde beaucoup d’importance à chaque détail pour vous offrir un résultat qui vous ressemble et dans lequel vous vous sentez bien.</p>
+            <figure class="promo-about-photo promo-about-photo-landscape">
+                <?php if ( $data['about_secondary_image_url'] ) : ?>
+                    <img src="<?php echo esc_url( $data['about_secondary_image_url'] ); ?>" alt="Lisa au travail" loading="lazy">
+                <?php endif; ?>
+            </figure>
+        </div>
+    </section>
+
+    <section class="promo-work-intro" aria-label="Section le studio">
+        <hr class="promo-work-divider" aria-hidden="true">
+        <h2 class="promo-work-title">LE STUDIO</h2>
+        <hr class="promo-work-divider" aria-hidden="true">
+        <div class="promo-about-content promo-about-content-reverse">
+            <p class="promo-about-text">Espace partagé entre artistes en maquillage permanent, Je vous reçois dans un local style loft du quartier industriel d'austhic</p>
+            <figure class="promo-about-photo">
+                <?php if ( $data['about_image_url'] ) : ?>
+                    <img src="<?php echo esc_url( $data['about_image_url'] ); ?>" alt="Le studio" loading="lazy">
+                <?php endif; ?>
+            </figure>
+        </div>
+        <div class="promo-about-content">
+            <figure class="promo-about-photo promo-about-photo-landscape">
+                <?php if ( $data['about_secondary_image_url'] ) : ?>
+                    <img src="<?php echo esc_url( $data['about_secondary_image_url'] ); ?>" alt="Le studio intérieur" loading="lazy">
+                <?php endif; ?>
+            </figure>
+            <p class="promo-about-text">Murs de brique, haut plafonds, sofa. Ici c'est un safe space où vous pouvez communiquer avec aise ce que vous voulez et ce que vous je voulez pas.</p>
+        </div>
+    </section>
+
+    </div>
+    </main>
+
+    <div id="promo-footer-insert" class="promo-footer-insert">
+        <div class="promo-duo-wrap">
+            <section class="promo-shop-address" aria-label="Adresse du shop">
+                <hr class="promo-shop-address-line" aria-hidden="true">
+                <p class="promo-shop-address-text">467 Rue de Port-Royal Ouest<br>Montreal</p>
+                <hr class="promo-shop-address-line" aria-hidden="true">
+            </section>
+        </div>
+
+        <section class="promo-full-map-section" aria-label="Carte du shop">
+            <div class="promo-full-map-wrap">
+                <iframe
+                    title="The Pigment Room location map"
+                    src="<?php echo esc_url( 'https://www.google.com/maps?q=' . rawurlencode( '467 Rue de Port-Royal Ouest, Montreal, QC' ) . '&z=11&output=embed' ); ?>"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var footer = document.getElementById('colophon');
+            var promoFooterInsert = document.getElementById('promo-footer-insert');
+
+            if (!footer || !promoFooterInsert || footer.contains(promoFooterInsert)) {
+                return;
+            }
+
+            footer.insertBefore(promoFooterInsert, footer.firstChild);
+        });
+    </script>
+    <?php
+}
 /** Typography */
 function blossom_pin_fonts_url(){
     $fonts_url = '';
