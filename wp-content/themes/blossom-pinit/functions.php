@@ -627,6 +627,7 @@ function blossom_pin_header(){
 
         <?php 
             $booking_url = blossom_pinit_get_booking_url();
+            $is_booking_page = blossom_pinit_is_booking_page();
 
             if( $header_layout == 'two' ){ ?>
                 <div class="header-t">
@@ -639,8 +640,9 @@ function blossom_pin_header(){
                     <div class="container clearfix">
                         <div class="overlay"></div>
                         <?php 
+                        if ( ! $is_booking_page ) : ?>
                             <a class="desktop-booking-button" href="<?php echo esc_url( $booking_url ); ?>"><?php echo esc_html( blossom_pinit_get_booking_button_label() ); ?></a>
-                        <?php
+                        <?php endif;
                         blossom_pin_tools();
                         ?>          
                     </div>
