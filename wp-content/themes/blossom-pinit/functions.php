@@ -1150,14 +1150,14 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
         <hr class="promo-work-divider" aria-hidden="true">
         <div class="promo-about-content promo-about-content-reverse">
             <p class="promo-about-text"><?php the_text( 'studio_desc' ); ?></p>
-            <figure class="promo-about-photo">
+            <figure class="promo-about-photo studio-first-image">
                 <?php if ( $studio_image_url ) : ?>
                     <img src="<?php echo esc_url( $studio_image_url ); ?>" alt="<?php the_text( 'studio_alt' ); ?>" loading="lazy">
                 <?php endif; ?>
             </figure>
         </div>
         <div class="promo-about-content">
-            <figure class="promo-about-photo promo-about-photo-landscape">
+            <figure class="promo-about-photo promo-about-photo-landscape studio-second-image">
                 <?php if ( $studio_secondary_image_url ) : ?>
                     <img src="<?php echo esc_url( $studio_secondary_image_url ); ?>" alt="Le studio intérieur" loading="lazy">
                 <?php endif; ?>
@@ -1166,7 +1166,7 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
         </div>
         <div class="promo-about-content promo-about-content-reverse">
             <p class="promo-about-text">On avance à votre rythme. Les pauses sont toujours les bienvenues et il n’y a aucune pression. Je veux que vous vous sentiez à l’aise, accueillie et libre d’être vous-même.</p>
-            <figure class="promo-about-photo promo-about-photo-landscape">
+            <figure class="promo-about-photo promo-about-photo-landscape studio-third-image">
                 <?php if ( $studio_third_image_url ) : ?>
                     <img src="<?php echo esc_url( $studio_third_image_url ); ?>" alt="Le studio intérieur" loading="lazy">
                 <?php endif; ?>

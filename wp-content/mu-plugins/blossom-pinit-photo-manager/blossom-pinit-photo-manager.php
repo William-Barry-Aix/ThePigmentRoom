@@ -103,6 +103,9 @@ class Blossom_Pinit_Photo_Manager {
 
 	private function render_photo_slots( $photos ) {
 		$slots = array(
+			'hero_image'                => __( 'Hero Image (Duo Offer)', 'blossom-pinit-photo-manager' ),
+			'lipblush_image'            => __( 'Lipblush Image (Duo Offer)', 'blossom-pinit-photo-manager' ),
+			'lashlift_image'            => __( 'Lashlift Image (Duo Offer)', 'blossom-pinit-photo-manager' ),
 			'lipblush_before_url'       => __( 'Lipblush Before', 'blossom-pinit-photo-manager' ),
 			'lipblush_after_url'        => __( 'Lipblush After', 'blossom-pinit-photo-manager' ),
 			'work_row1_left_url'        => __( 'Work Row 1 Left', 'blossom-pinit-photo-manager' ),
