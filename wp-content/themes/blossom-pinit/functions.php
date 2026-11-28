@@ -639,8 +639,12 @@ function blossom_pin_header(){
                 <div class="header-b">
                     <div class="container clearfix">
                         <div class="overlay"></div>
+                        <?php 
+                        if ( $is_booking_page ) : ?>
+                            <span class="desktop-booking-text"><?php echo esc_html( strpos( blossom_pinit_get_current_language(), 'fr' ) === 0 ? 'Reservation...' : 'Booking...' ); ?></span>
+                        <?php else : ?>
                             <a class="desktop-booking-button" href="<?php echo esc_url( $booking_url ); ?>"><?php echo esc_html( blossom_pinit_get_booking_button_label() ); ?></a>
-                        <?php
+                        <?php endif;
                         blossom_pin_tools();
                         ?>          
                     </div>
