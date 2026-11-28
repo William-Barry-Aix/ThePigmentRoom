@@ -2,6 +2,9 @@
 // Exit if accessed directly
 if ( !defined( 'ABSPATH' ) ) exit;
 
+// Charger le système de traductions
+require_once( get_stylesheet_directory() . '/inc/translations.php' );
+
 /**
  * After setup theme hook
  */
@@ -990,32 +993,32 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
     );
     $data = wp_parse_args( $args, $defaults );
     ?>
-    <section class="promo-work-intro" aria-label="Section mon travail">
+    <section class="promo-work-intro" aria-label="<?php the_text( 'my_work_section_aria' ); ?>">
         <hr class="promo-work-divider" aria-hidden="true">
-        <h2 class="promo-work-title">MON TRAVAIL</h2>
-        <p class="promo-work-subtitle">ET QUELQUES AVANT/APRÈS</p>
-        <p class="promo-work-tagline">DES RÉSULTATS NATURELS, QUI VOUS RESSEMBLENT</p>
+        <h2 class="promo-work-title"><?php the_text( 'my_work' ); ?></h2>
+        <p class="promo-work-subtitle"><?php the_text( 'and_some_before_after' ); ?></p>
+        <p class="promo-work-tagline"><?php the_text( 'natural_results' ); ?></p>
         <hr class="promo-work-divider" aria-hidden="true">
-        <div class="promo-work-row promo-work-row-lip" aria-label="Sous-section lipblush">
-            <h3 class="promo-work-row-title">lipblush</h3>
-            <p class="promo-work-row-text">des lèvres sublimées au naturel</p>
+        <div class="promo-work-row promo-work-row-lip" aria-label="<?php the_text( 'lipblush_subsection_aria' ); ?>">
+            <h3 class="promo-work-row-title"><?php the_text( 'lipblush_title' ); ?></h3>
+            <p class="promo-work-row-text"><?php the_text( 'lipblush_desc' ); ?></p>
             <span class="promo-work-row-separator" aria-hidden="true"></span>
         </div>
-        <div class="promo-work-gallery" aria-label="Lipblush avant après">
+        <div class="promo-work-gallery" aria-label="<?php the_text( 'lipblush_before_after_aria' ); ?>">
             <figure class="promo-work-shot">
-                <span class="promo-work-badge promo-work-badge-left">Avant</span>
+                <span class="promo-work-badge promo-work-badge-left"><?php the_text( 'before' ); ?></span>
                 <?php if ( $data['lipblush_before_url'] ) : ?>
-                    <img src="<?php echo esc_url( $data['lipblush_before_url'] ); ?>" alt="Lipblush avant" loading="lazy">
+                    <img src="<?php echo esc_url( $data['lipblush_before_url'] ); ?>" alt="<?php the_text( 'lipblush_before_alt' ); ?>" loading="lazy">
                 <?php endif; ?>
             </figure>
             <figure class="promo-work-shot">
-                <span class="promo-work-badge promo-work-badge-right">Après</span>
+                <span class="promo-work-badge promo-work-badge-right"><?php the_text( 'after' ); ?></span>
                 <?php if ( $data['lipblush_after_url'] ) : ?>
-                    <img src="<?php echo esc_url( $data['lipblush_after_url'] ); ?>" alt="Lipblush après" loading="lazy">
+                    <img src="<?php echo esc_url( $data['lipblush_after_url'] ); ?>" alt="<?php the_text( 'lipblush_after_alt' ); ?>" loading="lazy">
                 <?php endif; ?>
             </figure>
         </div>
-        <div class="promo-work-lines" aria-label="Galerie lipblush complémentaire">
+        <div class="promo-work-lines" aria-label="<?php the_text( 'lipblush_gallery_aria' ); ?>">
             <div class="promo-work-line two-portrait">
                 <figure class="promo-work-line-shot">
                     <?php if ( $data['work_row1_left_url'] ) : ?>
@@ -1074,22 +1077,22 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
                 </figure>
             </div>
         </div>
-        <div class="promo-work-row promo-work-row-lash" aria-label="Sous-section lash lift coréen">
-            <h3 class="promo-work-row-title">Lash lift coréen</h3>
-            <p class="promo-work-row-text">un regard plus ouvert et expressif</p>
+        <div class="promo-work-row promo-work-row-lash" aria-label="<?php the_text( 'lash_lift_subsection_aria' ); ?>">
+            <h3 class="promo-work-row-title"><?php the_text( 'lash_lift_korean' ); ?></h3>
+            <p class="promo-work-row-text"><?php the_text( 'lash_lift_desc' ); ?></p>
             <span class="promo-work-row-separator" aria-hidden="true"></span>
         </div>
-        <p class="promo-work-row-subtext promo-work-row-subtext-below">+Teinture de cils</p>
-        <div class="promo-work-lines" aria-label="Lash lift coréen avant après">
+        <p class="promo-work-row-subtext promo-work-row-subtext-below"><?php the_text( 'lash_lift_tint' ); ?></p>
+        <div class="promo-work-lines" aria-label="<?php the_text( 'lash_lift_before_after_aria' ); ?>">
             <div class="promo-work-line two-landscape-small">
                 <figure class="promo-work-line-shot">
-                    <span class="promo-work-badge promo-work-badge-left">Avant</span>
+                    <span class="promo-work-badge promo-work-badge-left"><?php the_text( 'before' ); ?></span>
                     <?php if ( $data['lashlift_before_1_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['lashlift_before_1_url'] ); ?>" alt="Lash lift coréen avant 1" loading="lazy">
                     <?php endif; ?>
                 </figure>
                 <figure class="promo-work-line-shot">
-                    <span class="promo-work-badge promo-work-badge-right">Après</span>
+                    <span class="promo-work-badge promo-work-badge-right"><?php the_text( 'after' ); ?></span>
                     <?php if ( $data['lashlift_after_1_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['lashlift_after_1_url'] ); ?>" alt="Lash lift coréen après 1" loading="lazy">
                     <?php endif; ?>
@@ -1097,53 +1100,53 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
             </div>
             <div class="promo-work-line two-landscape-small">
                 <figure class="promo-work-line-shot">
-                    <span class="promo-work-badge promo-work-badge-left">Avant</span>
+                    <span class="promo-work-badge promo-work-badge-left"><?php the_text( 'before' ); ?></span>
                     <?php if ( $data['lashlift_before_2_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['lashlift_before_2_url'] ); ?>" alt="Lash lift coréen avant 2" loading="lazy">
                     <?php endif; ?>
                 </figure>
                 <figure class="promo-work-line-shot">
-                    <span class="promo-work-badge promo-work-badge-right">Après</span>
+                    <span class="promo-work-badge promo-work-badge-right"><?php the_text( 'after' ); ?></span>
                     <?php if ( $data['lashlift_after_2_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['lashlift_after_2_url'] ); ?>" alt="Lash lift coréen après 2" loading="lazy">
                     <?php endif; ?>
                 </figure>
             </div>
         </div>
-        <a class="promo-work-cta" href="<?php echo esc_url( home_url( '/reservation/' ) ); ?>">Rendez-vous</a>
+        <a class="promo-work-cta" href="<?php echo esc_url( home_url( '/reservation/' ) ); ?>"><?php the_text( 'book_appointment' ); ?></a>
     </section>
 
-    <section class="promo-work-intro" aria-label="Section à propos de moi">
+    <section class="promo-work-intro" aria-label="<?php the_text( 'about_me_section_aria' ); ?>">
         <hr class="promo-work-divider" aria-hidden="true">
-        <h2 class="promo-work-title">À PROPOS DE MOI</h2>
+        <h2 class="promo-work-title"><?php the_text( 'about_me' ); ?></h2>
         <hr class="promo-work-divider" aria-hidden="true">
         <div class="promo-about-content">
             <figure class="promo-about-photo">
                 <?php if ( $data['about_image_url'] ) : ?>
-                    <img src="<?php echo esc_url( $data['about_image_url'] ); ?>" alt="Portrait de Lisa" loading="lazy">
+                    <img src="<?php echo esc_url( $data['about_image_url'] ); ?>" alt="<?php the_text( 'portrait_lisa_alt' ); ?>" loading="lazy">
                 <?php endif; ?>
             </figure>
-            <p class="promo-about-text">Moi c’est Lisa, passionnée par la beauté, j’aime aider les femmes à se sentir bien dans leur peau. À travers le Lip Blush et le Lash Lift, mon but est de mettre en valeur votre beauté naturelle.</p>
+            <p class="promo-about-text"><?php the_text( 'about_me_intro' ); ?></p>
         </div>
         <div class="promo-about-content promo-about-content-reverse">
-            <p class="promo-about-text">J’accorde beaucoup d’importance à chaque détail pour vous offrir un résultat qui vous ressemble et dans lequel vous vous sentez bien.</p>
+            <p class="promo-about-text"><?php the_text( 'about_me_detail' ); ?></p>
             <figure class="promo-about-photo promo-about-photo-landscape">
                 <?php if ( $data['about_secondary_image_url'] ) : ?>
-                    <img src="<?php echo esc_url( $data['about_secondary_image_url'] ); ?>" alt="Lisa au travail" loading="lazy">
+                    <img src="<?php echo esc_url( $data['about_secondary_image_url'] ); ?>" alt="<?php the_text( 'lisa_at_work_alt' ); ?>" loading="lazy">
                 <?php endif; ?>
             </figure>
         </div>
     </section>
 
-    <section class="promo-work-intro" aria-label="Section le studio">
+    <section class="promo-work-intro" aria-label="<?php the_text( 'studio_section_aria' ); ?>">
         <hr class="promo-work-divider" aria-hidden="true">
-        <h2 class="promo-work-title">LE STUDIO</h2>
+        <h2 class="promo-work-title"><?php the_text( 'the_studio' ); ?></h2>
         <hr class="promo-work-divider" aria-hidden="true">
         <div class="promo-about-content promo-about-content-reverse">
-            <p class="promo-about-text">Espace partagé entre artistes en maquillage permanent, Je vous reçois dans un local style loft du quartier industriel d'austhic</p>
+            <p class="promo-about-text"><?php the_text( 'studio_desc' ); ?></p>
             <figure class="promo-about-photo">
                 <?php if ( $data['about_image_url'] ) : ?>
-                    <img src="<?php echo esc_url( $data['about_image_url'] ); ?>" alt="Le studio" loading="lazy">
+                    <img src="<?php echo esc_url( $data['about_image_url'] ); ?>" alt="<?php the_text( 'studio_alt' ); ?>" loading="lazy">
                 <?php endif; ?>
             </figure>
         </div>
