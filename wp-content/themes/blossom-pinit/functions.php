@@ -99,6 +99,26 @@ function blossom_pinit_get_booking_url() {
     return home_url( '/booking/' );
 }
 
+function blossom_pinit_get_booking_button_label() {
+    $language = '';
+
+    if ( function_exists( 'pll_current_language' ) ) {
+        $language = (string) pll_current_language( 'slug' );
+    } elseif ( defined( 'ICL_LANGUAGE_CODE' ) ) {
+        $language = (string) ICL_LANGUAGE_CODE;
+    } elseif ( function_exists( 'determine_locale' ) ) {
+        $language = (string) determine_locale();
+    } else {
+        $language = (string) get_locale();
+    }
+
+    if ( strpos( strtolower( $language ), 'fr' ) === 0 ) {
+        return 'RENDEZ-VOUS';
+    }
+
+    return 'BOOK NOW';
+}
+
 function blossom_pinit_mobile_menu() {
     $booking_url = blossom_pinit_get_booking_url();
     $booking_page = get_page_by_path( 'booking' );
@@ -140,7 +160,7 @@ function blossom_pinit_mobile_menu() {
                         <?php if ( $is_booking_page ) : ?>
                             <span class="mobile-booking-text">Booking...</span>
                         <?php else : ?>
-                            <a class="mobile-booking-button" href="<?php echo esc_url( $booking_url ); ?>"><?php esc_html_e( 'Book Now', 'blossom-pinit' ); ?></a>
+                            <a class="mobile-booking-button" href="<?php echo esc_url( $booking_url ); ?>"><?php echo esc_html( blossom_pinit_get_booking_button_label() ); ?></a>
                         <?php endif; ?>
                     </div>
                     <div class="mobile-header-actions__right">
@@ -600,7 +620,7 @@ function blossom_pin_header(){
                         <div class="overlay"></div>
                         <?php 
                         if ( ! $is_booking_page ) : ?>
-                            <a class="desktop-booking-button" href="<?php echo esc_url( $booking_url ); ?>"><?php esc_html_e( 'Book Now', 'blossom-pinit' ); ?></a>
+                            <a class="desktop-booking-button" href="<?php echo esc_url( $booking_url ); ?>"><?php echo esc_html( blossom_pinit_get_booking_button_label() ); ?></a>
                         <?php endif;
                         blossom_pin_tools();
                         ?>          
