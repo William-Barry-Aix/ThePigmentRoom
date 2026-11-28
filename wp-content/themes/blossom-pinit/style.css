@@ -168,6 +168,20 @@ Tags: blog,one-column,two-columns,right-sidebar,left-sidebar,footer-widgets,cust
     letter-spacing: 0.08em;
 }
 
+.header-layout-two .desktop-booking-text {
+    float: right;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 18px 0 0;
+    color: #7b391a;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
 .header-layout-two .desktop-booking-button:hover,
 .header-layout-two .desktop-booking-button:focus {
     background: #7b391a;
@@ -179,7 +193,8 @@ Tags: blog,one-column,two-columns,right-sidebar,left-sidebar,footer-widgets,cust
         display: block;
     }
 
-    .header-layout-two .desktop-booking-button {
+    .header-layout-two .desktop-booking-button,
+    .header-layout-two .desktop-booking-text {
         display: none;
     }
 
