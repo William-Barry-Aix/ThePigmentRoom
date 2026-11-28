@@ -34,9 +34,6 @@ while ( have_posts() ) :
         return $fallback;
     };
 
-    $hero_image_url     = $resolve_image_url( '_promo_duo_hero_image', $hero_fallback );
-    $lipblush_image_url = $resolve_image_url( '_promo_duo_lipblush_image' );
-    $lashlift_image_url = $resolve_image_url( '_promo_duo_lashlift_image' );
     $plugin_photos      = function_exists( 'blossom_pinit_get_photos' ) ? blossom_pinit_get_photos() : array();
     $resolve_promo_photo_url = static function ( $plugin_key, $meta_key, $fallback = '' ) use ( $plugin_photos, $resolve_image_url ) {
         if ( ! empty( $plugin_photos[ $plugin_key ] ) && filter_var( $plugin_photos[ $plugin_key ], FILTER_VALIDATE_URL ) ) {
@@ -46,6 +43,9 @@ while ( have_posts() ) :
         return $resolve_image_url( $meta_key, $fallback );
     };
 
+    $hero_image_url     = $resolve_promo_photo_url( 'hero_image', '_promo_duo_hero_image', $hero_fallback );
+    $lipblush_image_url = $resolve_promo_photo_url( 'lipblush_image', '_promo_duo_lipblush_image' );
+    $lashlift_image_url = $resolve_promo_photo_url( 'lashlift_image', '_promo_duo_lashlift_image' );
     $lipblush_before_url   = $resolve_promo_photo_url( 'lipblush_before_url', '_promo_duo_lipblush_before_image', $lipblush_image_url );
     $lipblush_after_url    = $resolve_promo_photo_url( 'lipblush_after_url', '_promo_duo_lipblush_after_image', $lipblush_image_url );
     $work_row1_left_url    = $resolve_promo_photo_url( 'work_row1_left_url', '_promo_duo_work_row1_left', $lipblush_image_url );
