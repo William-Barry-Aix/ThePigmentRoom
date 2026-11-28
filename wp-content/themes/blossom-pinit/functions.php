@@ -180,7 +180,7 @@ function blossom_pinit_mobile_menu() {
                     </div>
                     <div class="mobile-header-actions__center">
                         <?php if ( $is_booking_page ) : ?>
-                            <span class="mobile-booking-text">Booking...</span>
+                            <span class="mobile-booking-text"><?php echo esc_html( strpos( blossom_pinit_get_current_language(), 'fr' ) === 0 ? 'Reservation...' : 'Booking...' ); ?></span>
                         <?php else : ?>
                             <a class="mobile-booking-button" href="<?php echo esc_url( $booking_url ); ?>"><?php echo esc_html( blossom_pinit_get_booking_button_label() ); ?></a>
                         <?php endif; ?>
