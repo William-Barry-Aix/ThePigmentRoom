@@ -562,20 +562,14 @@ while ( have_posts() ) :
         }
 
         .promo-about-photo.studio-first-image {
-            width: 165px;
-            height: 220px;
             aspect-ratio: 165 / 220;
         }
 
         .promo-about-photo.studio-second-image {
-            width: 167px;
-            height: 223px;
             aspect-ratio: 167 / 223;
         }
 
         .promo-about-photo.studio-third-image {
-            width: 168px;
-            height: 223px;
             aspect-ratio: 168 / 223;
         }
 
