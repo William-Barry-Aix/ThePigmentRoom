@@ -90,29 +90,52 @@ function blossom_pinit_content_start_without_breadcrumb() {
 }
 
 function blossom_pinit_get_booking_url() {
-    $booking_page = get_page_by_path( 'booking' );
+    $booking_slug = blossom_pinit_get_booking_page_slug();
+    $booking_page = get_page_by_path( $booking_slug );
 
     if ( $booking_page instanceof WP_Post ) {
         return get_permalink( $booking_page );
     }
 
-    return home_url( '/booking/' );
+    return home_url( '/' . trim( $booking_slug, '/' ) . '/' );
+}
+
+function blossom_pinit_get_current_language() {
+    if ( function_exists( 'pll_current_language' ) ) {
+        return strtolower( (string) pll_current_language( 'slug' ) );
+    }
+
+    if ( defined( 'ICL_LANGUAGE_CODE' ) ) {
+        return strtolower( (string) ICL_LANGUAGE_CODE );
+    }
+
+    if ( function_exists( 'determine_locale' ) ) {
+        return strtolower( (string) determine_locale() );
+    }
+
+    return strtolower( (string) get_locale() );
+}
+
+function blossom_pinit_get_booking_page_slug() {
+    if ( strpos( blossom_pinit_get_current_language(), 'fr' ) === 0 ) {
+        return 'reservation';
+    }
+
+    return 'booking';
+}
+
+function blossom_pinit_is_booking_page() {
+    $booking_page = get_page_by_path( blossom_pinit_get_booking_page_slug() );
+
+    if ( $booking_page instanceof WP_Post ) {
+        return is_page( $booking_page->ID );
+    }
+
+    return is_page( blossom_pinit_get_booking_page_slug() );
 }
 
 function blossom_pinit_get_booking_button_label() {
-    $language = '';
-
-    if ( function_exists( 'pll_current_language' ) ) {
-        $language = (string) pll_current_language( 'slug' );
-    } elseif ( defined( 'ICL_LANGUAGE_CODE' ) ) {
-        $language = (string) ICL_LANGUAGE_CODE;
-    } elseif ( function_exists( 'determine_locale' ) ) {
-        $language = (string) determine_locale();
-    } else {
-        $language = (string) get_locale();
-    }
-
-    if ( strpos( strtolower( $language ), 'fr' ) === 0 ) {
+    if ( strpos( blossom_pinit_get_current_language(), 'fr' ) === 0 ) {
         return 'RENDEZ-VOUS';
     }
 
@@ -121,8 +144,7 @@ function blossom_pinit_get_booking_button_label() {
 
 function blossom_pinit_mobile_menu() {
     $booking_url = blossom_pinit_get_booking_url();
-    $booking_page = get_page_by_path( 'booking' );
-    $is_booking_page = $booking_page instanceof WP_Post ? is_page( $booking_page->ID ) : is_page( 'booking' );
+    $is_booking_page = blossom_pinit_is_booking_page();
     ?>
     <div class="mobile-header">
         <div class="mobile-site-header">
@@ -605,8 +627,7 @@ function blossom_pin_header(){
 
         <?php 
             $booking_url = blossom_pinit_get_booking_url();
-            $booking_page = get_page_by_path( 'booking' );
-            $is_booking_page = $booking_page instanceof WP_Post ? is_page( $booking_page->ID ) : is_page( 'booking' );
+            $is_booking_page = blossom_pinit_is_booking_page();
 
             if( $header_layout == 'two' ){ ?>
                 <div class="header-t">
