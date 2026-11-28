@@ -1181,7 +1181,7 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
         <div class="promo-duo-wrap">
             <section class="promo-shop-address" aria-label="Adresse du shop">
                 <hr class="promo-shop-address-line" aria-hidden="true">
-                <p class="promo-shop-address-text">467 Rue de Port-Royal Ouest<br>Montreal</p>
+                <p class="promo-shop-address-text">465 Rue de Port-Royal Ouest<br>Montreal</p>
                 <hr class="promo-shop-address-line" aria-hidden="true">
             </section>
         </div>
@@ -1190,7 +1190,7 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
             <div class="promo-full-map-wrap">
                 <iframe
                     title="The Pigment Room location map"
-                    src="<?php echo esc_url( 'https://www.google.com/maps?q=' . rawurlencode( '467 Rue de Port-Royal Ouest, Montreal, QC' ) . '&z=11&output=embed' ); ?>"
+                    src="<?php echo esc_url( 'https://www.google.com/maps?q=' . rawurlencode( '465 Rue de Port-Royal Ouest, Montreal, QC' ) . '&z=11&output=embed' ); ?>"
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
                     allowfullscreen>
