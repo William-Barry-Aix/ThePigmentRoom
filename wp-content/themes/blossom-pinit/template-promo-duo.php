@@ -111,7 +111,7 @@ while ( have_posts() ) :
             width: 100%;
             min-height: clamp(280px, 52vw, 520px);
             border-radius: 0;
-            overflow: hidden;
+            overflow: visible;
             box-shadow: var(--promo-shadow);
             background: linear-gradient(145deg, #d9a18e, #5e2c1f);
         }
@@ -120,20 +120,23 @@ while ( have_posts() ) :
             content: "";
             position: absolute;
             inset: 0;
+            z-index: 2;
             background: linear-gradient(180deg, rgba(18, 8, 8, 0.05), rgba(18, 8, 8, 0.5));
         }
 
         .promo-hero-media {
             position: absolute;
             inset: 0;
-            overflow: visible;
+            z-index: 1;
             background-size: cover;
             background-position: center;
+            transform: scale(1.08);
+            transform-origin: center;
         }
 
         .promo-hero-title {
             position: absolute;
-            z-index: 2;
+            z-index: 3;
             right: 24px;
             top: 24px;
             margin: 0;
