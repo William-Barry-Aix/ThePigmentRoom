@@ -144,7 +144,7 @@ while ( have_posts() ) :
             text-transform: uppercase;
             letter-spacing: 0.07em;
             font-family: 'Bebas Neue', var(--secondary-font), sans-serif !important;
-            font-size: clamp(3.35rem, 3.2vw, 9.3rem);
+            font-size: clamp(2rem, 6.8vw, 6.4rem);
             font-weight: 300 !important;
             line-height: 0.95;
             white-space: nowrap;
@@ -895,6 +895,12 @@ while ( have_posts() ) :
                 width: min(1080px, calc(100% - 20px));
             }
 
+            .promo-hero-title {
+                top: 16px;
+                right: 16px;
+                font-size: clamp(1.65rem, 9.5vw, 3.8rem);
+            }
+
             .promo-offer,
             .promo-offer.reverse {
                 grid-template-columns: 1fr;
@@ -946,6 +952,12 @@ while ( have_posts() ) :
                 border-bottom-left-radius: 0;
                 border-top-right-radius: 16px;
                 border-bottom-right-radius: 16px;
+            }
+
+            .promo-hero-title {
+                white-space: normal;
+                max-width: 9ch;
+                line-height: 0.9;
             }
 
             .promo-detail-grid {
