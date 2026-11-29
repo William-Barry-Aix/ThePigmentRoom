@@ -140,7 +140,7 @@ while ( have_posts() ) :
             text-transform: uppercase;
             letter-spacing: 0.07em;
             font-family: 'Bebas Neue', var(--secondary-font), sans-serif !important;
-            font-size: clamp(2rem, 6.8vw, 6.4rem);
+            font-size: clamp(1.8rem, 4.8vw, 4.6rem);
             font-weight: 300 !important;
             line-height: 0.95;
             white-space: nowrap;
