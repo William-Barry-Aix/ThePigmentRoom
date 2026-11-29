@@ -131,17 +131,18 @@ while ( have_posts() ) :
         .promo-hero-title {
             position: absolute;
             z-index: 2;
-            left: 24px;
             right: 24px;
-            bottom: 24px;
+            top: 24px;
             margin: 0;
             color: #fff;
             text-transform: uppercase;
             letter-spacing: 0.07em;
-            font-family: var(--secondary-font);
+            font-family: 'Bebas NEUE', var(--secondary-font);
             font-size: clamp(2rem, 6vw, 4rem);
             line-height: 0.95;
             text-wrap: balance;
+            max-width: 60%;
+            text-align: right;
         }
 
         .promo-kicker {
