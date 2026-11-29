@@ -75,6 +75,7 @@ while ( have_posts() ) :
             <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap');
         @import url('https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
         .promo-duo-page {
             --promo-bg: #f6eee7;
@@ -137,7 +138,7 @@ while ( have_posts() ) :
             color: #fff;
             text-transform: uppercase;
             letter-spacing: 0.07em;
-            font-family: 'Bebas NEUE', var(--secondary-font);
+            font-family: 'Bebas Neue', var(--secondary-font), sans-serif !important;
             font-size: clamp(2rem, 6vw, 4rem);
             line-height: 0.95;
             text-wrap: balance;
