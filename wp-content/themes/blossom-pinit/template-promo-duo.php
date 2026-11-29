@@ -908,7 +908,7 @@ while ( have_posts() ) :
         @media only screen and (max-width: 900px) {
             .promo-duo-wrap {
                 gap: 30px;
-                width: min(1080px, calc(100% - 20px));
+                width: min(1080px, calc(100% - 4px));
             }
 
             .promo-hero-title {
