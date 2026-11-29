@@ -421,7 +421,7 @@ while ( have_posts() ) :
             margin: 0 calc(50% - 50vw);
         }
 
-        @media only screen and (min-width: 901px) and (max-width: 1440px) {
+        @media only screen and (min-width: 901px) {
             .promo-work-gallery,
             .promo-work-lines {
                 width: 75vw;
