@@ -108,6 +108,7 @@ while ( have_posts() ) :
 
         .promo-hero {
             position: relative;
+            width: 100%;
             min-height: clamp(280px, 52vw, 520px);
             border-radius: 0;
             overflow: hidden;
