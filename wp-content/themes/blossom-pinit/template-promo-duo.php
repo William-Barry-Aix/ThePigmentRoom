@@ -143,8 +143,12 @@ while ( have_posts() ) :
             font-size: clamp(1.8rem, 4.8vw, 4.6rem);
             font-weight: 300 !important;
             line-height: 0.95;
-            white-space: nowrap;
-            max-width: none;
+            white-space: normal;
+            max-width: 12ch;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
             text-align: right;
         }
 
@@ -971,8 +975,7 @@ while ( have_posts() ) :
             }
 
             .promo-hero-title {
-                white-space: normal;
-                max-width: 9ch;
+                max-width: 10ch;
                 line-height: 0.9;
             }
 
