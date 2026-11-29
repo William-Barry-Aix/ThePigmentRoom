@@ -139,10 +139,11 @@ while ( have_posts() ) :
             text-transform: uppercase;
             letter-spacing: 0.07em;
             font-family: 'Bebas Neue', var(--secondary-font), sans-serif !important;
-            font-size: clamp(2rem, 6vw, 4rem);
+            font-size: clamp(1.35rem, 3.2vw, 2.3rem);
+            font-weight: 400 !important;
             line-height: 0.95;
-            text-wrap: balance;
-            max-width: 60%;
+            white-space: nowrap;
+            max-width: none;
             text-align: right;
         }
 
