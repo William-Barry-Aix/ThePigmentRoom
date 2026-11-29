@@ -1027,11 +1027,13 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
         <div class="promo-work-lines" aria-label="<?php the_text( 'lipblush_gallery_aria' ); ?>">
             <div class="promo-work-line two-portrait">
                 <figure class="promo-work-line-shot">
+                <span class="promo-work-badge promo-work-badge-left"><?php the_text( 'before' ); ?></span>
                     <?php if ( $data['work_row1_left_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['work_row1_left_url'] ); ?>" alt="Lipblush résultat portrait 1" loading="lazy">
                     <?php endif; ?>
                 </figure>
                 <figure class="promo-work-line-shot">
+                    <span class="promo-work-badge promo-work-badge-right"><?php the_text( 'after' ); ?></span>
                     <?php if ( $data['work_row1_right_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['work_row1_right_url'] ); ?>" alt="Lipblush résultat portrait 2" loading="lazy">
                     <?php endif; ?>
@@ -1047,11 +1049,13 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
             </div>
             <div class="promo-work-line two-portrait">
                 <figure class="promo-work-line-shot">
+                    <span class="promo-work-badge promo-work-badge-left"><?php the_text( 'before' ); ?></span>
                     <?php if ( $data['work_row3_left_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['work_row3_left_url'] ); ?>" alt="Lipblush résultat portrait 3" loading="lazy">
                     <?php endif; ?>
                 </figure>
                 <figure class="promo-work-line-shot">
+                    <span class="promo-work-badge promo-work-badge-right"><?php the_text( 'after' ); ?></span>
                     <?php if ( $data['work_row3_right_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['work_row3_right_url'] ); ?>" alt="Lipblush résultat portrait 4" loading="lazy">
                     <?php endif; ?>
@@ -1073,7 +1077,6 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
             </div>
             <div class="promo-work-line one-square">
                 <figure class="promo-work-line-shot">
-                    <span class="promo-work-badge promo-work-badge-right"><?php the_text( 'after' ); ?></span>
                     <?php if ( $data['work_row5_square_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['work_row5_square_url'] ); ?>" alt="Lipblush résultat carré" loading="lazy">
                     <?php endif; ?>
