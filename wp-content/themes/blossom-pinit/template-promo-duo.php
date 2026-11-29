@@ -108,7 +108,7 @@ while ( have_posts() ) :
         .promo-hero {
             position: relative;
             min-height: clamp(280px, 52vw, 520px);
-            border-radius: 28px;
+            border-radius: 0;
             overflow: hidden;
             box-shadow: var(--promo-shadow);
             background: linear-gradient(145deg, #d9a18e, #5e2c1f);
