@@ -431,6 +431,16 @@ while ( have_posts() ) :
             }
         }
 
+        @media only screen and (min-width: 1441px) {
+            .promo-work-gallery,
+            .promo-work-lines {
+                width: 50vw;
+                max-width: 50vw;
+                margin-left: calc(50% - 25vw);
+                margin-right: calc(50% - 25vw);
+            }
+        }
+
         .promo-work-intro > .promo-work-lines:last-of-type {
             margin-bottom: 28px;
         }
