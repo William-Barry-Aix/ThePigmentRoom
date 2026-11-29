@@ -117,11 +117,7 @@ while ( have_posts() ) :
         }
 
         .promo-hero::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            background: linear-gradient(180deg, rgba(18, 8, 8, 0.05), rgba(18, 8, 8, 0.5));
+            display: none;
         }
 
         .promo-hero-media {
