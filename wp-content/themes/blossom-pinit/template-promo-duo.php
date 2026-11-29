@@ -424,10 +424,10 @@ while ( have_posts() ) :
         @media only screen and (min-width: 901px) and (max-width: 1440px) {
             .promo-work-gallery,
             .promo-work-lines {
-                width: calc(100vw - 64px);
-                max-width: calc(100vw - 64px);
-                margin-left: calc(50% - 50vw + 32px);
-                margin-right: calc(50% - 50vw + 32px);
+                width: 75vw;
+                max-width: 75vw;
+                margin-left: calc(50% - 37.5vw);
+                margin-right: calc(50% - 37.5vw);
             }
         }
 
@@ -1010,7 +1010,18 @@ while ( have_posts() ) :
             }
 
             .promo-work-gallery {
+                width: calc(100vw - 4px);
+                max-width: calc(100vw - 4px);
+                margin-left: calc(50% - 50vw + 2px);
+                margin-right: calc(50% - 50vw + 2px);
                 gap: 10px;
+            }
+
+            .promo-work-lines {
+                width: calc(100vw - 4px);
+                max-width: calc(100vw - 4px);
+                margin-left: calc(50% - 50vw + 2px);
+                margin-right: calc(50% - 50vw + 2px);
             }
 
             .promo-work-line {
