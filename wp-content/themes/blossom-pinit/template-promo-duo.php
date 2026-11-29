@@ -140,15 +140,11 @@ while ( have_posts() ) :
             text-transform: uppercase;
             letter-spacing: 0.07em;
             font-family: 'Bebas Neue', var(--secondary-font), sans-serif !important;
-            font-size: clamp(1.8rem, 4.8vw, 4.6rem);
+            font-size: clamp(1.5rem, 3.8vw, 3.4rem);
             font-weight: 300 !important;
             line-height: 0.95;
             white-space: normal;
-            max-width: 12ch;
-            display: -webkit-box;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 2;
-            overflow: hidden;
+            max-width: 11ch;
             text-align: right;
         }
 
@@ -918,7 +914,7 @@ while ( have_posts() ) :
             .promo-hero-title {
                 top: 16px;
                 right: 16px;
-                font-size: clamp(1.65rem, 9.5vw, 3.8rem);
+                font-size: clamp(1.25rem, 8vw, 2.7rem);
             }
 
             .promo-offer,
@@ -976,7 +972,7 @@ while ( have_posts() ) :
 
             .promo-hero-title {
                 max-width: 10ch;
-                line-height: 0.9;
+                line-height: 0.95;
             }
 
             .promo-detail-grid {
