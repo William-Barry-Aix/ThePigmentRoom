@@ -111,7 +111,7 @@ while ( have_posts() ) :
             width: 100%;
             min-height: clamp(280px, 52vw, 520px);
             border-radius: 0;
-            overflow: hidden;
+            overflow: visible;
             box-shadow: var(--promo-shadow);
             background: linear-gradient(145deg, #d9a18e, #5e2c1f);
         }
