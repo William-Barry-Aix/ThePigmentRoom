@@ -1039,6 +1039,7 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
             </div>
             <div class="promo-work-line one-landscape">
                 <figure class="promo-work-line-shot">
+                    <span class="promo-work-badge promo-work-badge-left"><?php the_text( 'before' ); ?></span>
                     <?php if ( $data['work_row2_wide_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['work_row2_wide_url'] ); ?>" alt="Lipblush résultat paysage" loading="lazy">
                     <?php endif; ?>
@@ -1058,11 +1059,13 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
             </div>
             <div class="promo-work-line two-portrait">
                 <figure class="promo-work-line-shot">
+                    <span class="promo-work-badge promo-work-badge-left"><?php the_text( 'before' ); ?></span>
                     <?php if ( $data['work_row4_left_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['work_row4_left_url'] ); ?>" alt="Lipblush résultat portrait 5" loading="lazy">
                     <?php endif; ?>
                 </figure>
                 <figure class="promo-work-line-shot">
+                    <span class="promo-work-badge promo-work-badge-right"><?php the_text( 'after' ); ?></span>
                     <?php if ( $data['work_row4_right_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['work_row4_right_url'] ); ?>" alt="Lipblush résultat portrait 6" loading="lazy">
                     <?php endif; ?>
@@ -1070,6 +1073,7 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
             </div>
             <div class="promo-work-line one-square">
                 <figure class="promo-work-line-shot">
+                    <span class="promo-work-badge promo-work-badge-right"><?php the_text( 'after' ); ?></span>
                     <?php if ( $data['work_row5_square_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['work_row5_square_url'] ); ?>" alt="Lipblush résultat carré" loading="lazy">
                     <?php endif; ?>
