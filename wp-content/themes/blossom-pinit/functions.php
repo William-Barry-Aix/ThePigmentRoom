@@ -1167,7 +1167,7 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
                     <img src="<?php echo esc_url( $studio_secondary_image_url ); ?>" alt="Le studio intérieur" loading="lazy">
                 <?php endif; ?>
             </figure>
-            <p class="promo-about-text">Murs de brique, haut plafonds, sofa. Ici c'est un safe space où vous pouvez communiquer avec aise ce que vous voulez et ce que vous je voulez pas.</p>
+            <p class="promo-about-text">Ici c'est un espace où vous pouvez exprimer librement ce que vous souhaitez. Patiente et minutieuse, je prend le temps de vous écouter.</p>
         </div>
         <div class="promo-about-content promo-about-content-reverse">
             <p class="promo-about-text">On avance à votre rythme. Les pauses sont toujours les bienvenues et il n’y a aucune pression. Je veux que vous vous sentiez à l’aise, accueillie et libre d’être vous-même.</p>
