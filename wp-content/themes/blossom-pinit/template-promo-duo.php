@@ -835,10 +835,10 @@ while ( have_posts() ) :
         }
 
         .promo-copy {
-            padding: clamp(24px, 4vw, 44px);
+            padding: 0;
             display: grid;
-            align-content: center;
-            gap: 14px;
+            grid-template-rows: auto 1fr;
+            gap: 0;
         }
 
         .promo-offer.reverse .promo-copy {
@@ -858,21 +858,19 @@ while ( have_posts() ) :
             line-height: 0.95;
             text-transform: uppercase;
             color: #4e1c06;
+            padding: clamp(24px, 4vw, 44px) clamp(24px, 4vw, 44px) 0 clamp(24px, 4vw, 44px);
+            width: 100%;
         }
 
         .promo-offer-lipblush .promo-title {
             background: #fff;
-            padding: 12px 16px;
             border-radius: 8px;
-            display: inline-block;
         }
 
         .promo-offer-lashlift .promo-title {
             background: #4e1c06;
             color: #fff;
-            padding: 12px 16px;
             border-radius: 8px;
-            display: inline-block;
         }
 
         .promo-description {
@@ -881,6 +879,7 @@ while ( have_posts() ) :
             line-height: 1.55;
             max-width: 36ch;
             color: #4e1c06;
+            padding: 0 clamp(24px, 4vw, 44px) clamp(24px, 4vw, 44px) clamp(24px, 4vw, 44px);
         }
 
         .promo-offer.reverse .promo-description {
