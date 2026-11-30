@@ -605,7 +605,7 @@ while ( have_posts() ) :
         .promo-coupon-copy.is-copied {
             border-color: transparent;
             background: transparent;
-            color: #7b391a;
+            color: #c6a15b;
             cursor: default;
         }
 
@@ -1268,7 +1268,7 @@ while ( have_posts() ) :
     <p id="promo-coupon-message">N'oubliez pas d'utiliser le code coupon <strong class="promo-coupon-code">cb852fe3</strong> lors de votre réservation.</p>
     <div class="promo-coupon-actions">
         <button type="button" class="promo-work-cta promo-coupon-copy" aria-live="polite">Copier</button>
-        <a class="promo-work-cta promo-coupon-continue" href="<?php echo esc_url( blossom_pinit_get_booking_url() ); ?>">Continuer vers la réservation</a>
+        <a class="promo-work-cta promo-coupon-continue" href="<?php echo esc_url( blossom_pinit_get_booking_url() ); ?>">Continuer</a>
     </div>
     <p class="promo-coupon-status" role="status" aria-live="polite"></p>
 </dialog>
