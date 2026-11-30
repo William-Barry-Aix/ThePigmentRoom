@@ -868,7 +868,15 @@ while ( have_posts() ) :
             position: static;
             grid-column: 1 / -1;
             justify-self: end;
-            margin: 0 24px 24px;
+            margin: 0 calc((100% - 100vw) / 2) 24px 0;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .promo-offer.reverse .promo-price-ribbon {
+            justify-self: start;
+            margin: 0 0 24px calc((100% - 100vw) / 2);
+            border-radius: 0 16px 16px 0;
         }
 
         .promo-price-now {
