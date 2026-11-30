@@ -868,12 +868,16 @@ while ( have_posts() ) :
 
         .promo-offer .promo-price-ribbon {
             position: static;
-            grid-column: 1 / -1;
+            grid-column: 2;
             grid-row: 2;
             align-self: start;
             justify-self: center;
             margin: 0;
             transform: translateY(-50%);
+        }
+
+        .promo-offer.reverse .promo-price-ribbon {
+            grid-column: 1;
         }
 
         .promo-price-now {
@@ -930,6 +934,11 @@ while ( have_posts() ) :
             .promo-offer-detail-text,
             .promo-offer .promo-price-ribbon {
                 grid-row: 3;
+            }
+
+            .promo-offer .promo-price-ribbon,
+            .promo-offer.reverse .promo-price-ribbon {
+                grid-column: 1 / -1;
             }
 
             .promo-offer .promo-price-ribbon {
