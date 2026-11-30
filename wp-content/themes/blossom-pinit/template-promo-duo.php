@@ -594,7 +594,7 @@ while ( have_posts() ) :
 
         .promo-coupon-copy.is-copied {
             border-color: transparent;
-            background: #fbeee9;
+            background: transparent;
             color: #7b391a;
         }
 
