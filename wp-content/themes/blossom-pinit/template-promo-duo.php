@@ -593,9 +593,9 @@ while ( have_posts() ) :
         }
 
         .promo-coupon-copy:not(.is-copied) {
-            background: #cb852fe3;
-            border-color: #cb852fe3;
-            color: #4e1c06;
+            background: #9a6524;
+            border-color: #9a6524;
+            color: #fff7f0;
         }
 
         .promo-coupon-copy.is-copied {
