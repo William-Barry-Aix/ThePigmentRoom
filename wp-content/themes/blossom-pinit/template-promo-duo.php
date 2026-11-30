@@ -167,13 +167,17 @@ while ( have_posts() ) :
             max-width: 100%;
         }
 
-        .promo-work-divider {
+        .promo-work-divider,
+        .promo-offer-detail-text::before {
             width: min(96px, 18vw);
-            margin: 20px auto;
             border: 0;
             height: 1px;
             background: #7b391a;
             opacity: 0.95;
+        }
+
+        .promo-work-divider {
+            margin: 20px auto;
         }
 
         .promo-work-title,
@@ -721,14 +725,22 @@ while ( have_posts() ) :
         }
 
         .promo-offer-detail-text {
+            position: relative;
             grid-column: 1 / -1;
             grid-row: 2;
             margin: 0;
             padding: 56px clamp(20px, 3vw, 32px) 24px;
-            border-top: 1px solid var(--promo-border);
             line-height: 1.6;
             font-size: clamp(0.98rem, 1.9vw, 1.12rem);
             color: #4e1c06;
+        }
+
+        .promo-offer-detail-text::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
         }
 
         .promo-offer {
