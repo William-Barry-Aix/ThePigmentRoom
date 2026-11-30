@@ -587,13 +587,18 @@ while ( have_posts() ) :
 
         .promo-coupon-actions {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
             gap: 12px;
         }
 
         .promo-coupon-actions .promo-work-cta {
             margin: 0;
+        }
+
+        .promo-coupon-continue {
+            align-self: stretch;
+            justify-content: center;
         }
 
         .promo-coupon-copy:not(.is-copied) {
