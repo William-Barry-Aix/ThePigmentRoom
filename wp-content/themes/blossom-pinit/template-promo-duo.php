@@ -396,8 +396,8 @@ while ( have_posts() ) :
             margin: 0;
             padding: 5px 9px;
             border-radius: 999px;
-            background: #7b391a;
-            color: #fff;
+            background: #fff7f0;
+            color: #4e1c06;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             font-size: 0.66rem;
