@@ -601,6 +601,11 @@ while ( have_posts() ) :
             justify-content: center;
         }
 
+        .promo-coupon-copy {
+            position: relative;
+            overflow: hidden;
+        }
+
         .promo-coupon-copy:not(.is-copied) {
             background: #c6a15b;
             border-color: #c6a15b;
@@ -612,6 +617,41 @@ while ( have_posts() ) :
             background: transparent;
             color: #c6a15b;
             cursor: default;
+        }
+
+        .promo-coupon-copy.is-shimmering {
+            background: #c6a15b;
+            border-color: #c6a15b;
+            color: #fffaf0;
+        }
+
+        .promo-coupon-copy::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 35%, rgba(255, 234, 187, 0.18) 43%, rgba(255, 253, 244, 0.55) 50%, rgba(255, 232, 179, 0.18) 57%, transparent 65%);
+            transform: translateX(-125%);
+            pointer-events: none;
+        }
+
+        .promo-coupon-copy.is-shimmering::after {
+            animation: promo-coupon-shimmer 600ms ease-in-out;
+        }
+
+        @keyframes promo-coupon-shimmer {
+            to {
+                transform: translateX(125%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .promo-coupon-copy {
+                transition: none;
+            }
+
+            .promo-coupon-copy.is-shimmering::after {
+                animation: none;
+            }
         }
 
         .promo-about-content {
@@ -1320,7 +1360,7 @@ while ( have_posts() ) :
             continueLink.rel = link.rel;
             copyAttempt += 1;
             copyButton.textContent = 'Copier';
-            copyButton.classList.remove('is-copied');
+            copyButton.classList.remove('is-copied', 'is-shimmering');
             copyButton.disabled = false;
             copyStatus.textContent = '';
             dialog.showModal();
@@ -1328,6 +1368,12 @@ while ( have_posts() ) :
         });
 
         copyButton.addEventListener('click', function () {
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                copyButton.classList.remove('is-shimmering');
+                void copyButton.offsetWidth;
+                copyButton.classList.add('is-shimmering');
+            }
+
             var attempt = ++copyAttempt;
             copyButton.textContent = 'Copier';
             copyButton.classList.remove('is-copied');
@@ -1351,6 +1397,19 @@ while ( have_posts() ) :
                 copyButton.disabled = false;
                 copyStatus.textContent = 'Impossible de copier automatiquement. Sélectionnez et copiez le code affiché.';
             });
+        });
+
+        function clearCopyShimmer(event) {
+            if (event.animationName === 'promo-coupon-shimmer' && event.pseudoElement === '::after') {
+                copyButton.classList.remove('is-shimmering');
+            }
+        }
+
+        copyButton.addEventListener('animationend', clearCopyShimmer);
+        copyButton.addEventListener('animationcancel', function (event) {
+            if (!dialog.open || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                clearCopyShimmer(event);
+            }
         });
 
         dialog.querySelector('.promo-coupon-close').addEventListener('click', function () {
