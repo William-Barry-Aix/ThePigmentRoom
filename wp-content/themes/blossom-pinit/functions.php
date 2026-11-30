@@ -1094,7 +1094,7 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
             <span class="promo-work-row-separator" aria-hidden="true"></span>
         </div>
         <p class="promo-work-row-subtext promo-work-row-subtext-below"><?php the_text( 'lash_lift_tint' ); ?></p>
-        <div class="promo-work-lines" aria-label="<?php the_text( 'lash_lift_before_after_aria' ); ?>">
+        <div class="promo-work-lines promo-work-lines-lash" aria-label="<?php the_text( 'lash_lift_before_after_aria' ); ?>">
             <div class="promo-work-line two-landscape-small">
                 <figure class="promo-work-line-shot">
                     <span class="promo-work-badge promo-work-badge-left"><?php the_text( 'before' ); ?></span>

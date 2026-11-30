@@ -406,6 +406,11 @@ while ( have_posts() ) :
             line-height: 1;
         }
 
+        .promo-work-lines-lash .promo-work-badge {
+            top: 8px;
+            bottom: auto;
+        }
+
         .promo-work-lines {
             display: grid;
             gap: 14px;
