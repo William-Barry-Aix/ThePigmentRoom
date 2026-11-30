@@ -1137,8 +1137,8 @@ while ( have_posts() ) :
                 </div>
                 <p class="promo-offer-detail-text">Rehaussement de cils nouvelle génération plus doux et plus avancé . Il ouvre le regard, recourbe et colore vos cils naturels en profondeur pour un résultat impeccable à chaque matin.</p>
                 <p class="promo-price-ribbon" aria-label="Prix Lash lift coréen">
-                    <span class="promo-price-now">90$</span>
                     <span class="promo-price-was">110$</span>
+                    <span class="promo-price-now">90$</span>
                 </p>
             </section>
 
