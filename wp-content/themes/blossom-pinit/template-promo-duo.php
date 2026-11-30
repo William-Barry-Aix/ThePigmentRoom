@@ -860,6 +860,17 @@ while ( have_posts() ) :
             color: #4e1c06;
         }
 
+        .promo-offer-lipblush .promo-title {
+            background: #fff;
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .promo-offer-lashlift .promo-title {
+            color: #4e1c06;
+        }
+
         .promo-description {
             margin: 0;
             font-size: clamp(1rem, 2.2vw, 1.2rem);
