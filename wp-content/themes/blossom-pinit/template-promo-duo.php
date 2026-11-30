@@ -807,6 +807,8 @@ while ( have_posts() ) :
         }
 
         .promo-duo-bands {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
             border-radius: 22px;
             overflow: hidden;
             box-shadow: var(--promo-shadow);
@@ -815,6 +817,7 @@ while ( have_posts() ) :
         }
 
         .promo-duo-band {
+            grid-column: 1;
             margin: 0;
             padding: clamp(16px, 2.4vw, 24px) clamp(18px, 3vw, 34px);
             text-align: center;
@@ -823,12 +826,14 @@ while ( have_posts() ) :
         }
 
         .promo-duo-band-light {
-            background: #fff;
+            grid-row: 1;
+            background: #c8dede;
             color: var(--promo-ink);
             font-family: 'MuseoModerno', var(--primary-font), sans-serif;
         }
 
         .promo-duo-band-dark {
+            grid-row: 2;
             background: #4e1c06;
             color: #fff;
             font-family: 'Poppins', var(--secondary-font), sans-serif;
@@ -858,10 +863,23 @@ while ( have_posts() ) :
         }
 
         .promo-duo-bands .promo-price-ribbon {
-            position: absolute;
-            right: 16px;
-            bottom: 16px;
+            position: relative;
+            grid-column: 1;
+            grid-row: 2;
+            align-self: start;
+            justify-self: center;
+            right: auto;
+            bottom: auto;
             left: auto;
+            transform: translateY(-50%);
+        }
+
+        .promo-duo-bands .promo-duo-band-light {
+            padding-bottom: 56px;
+        }
+
+        .promo-duo-bands .promo-duo-band-dark {
+            padding-top: 56px;
         }
 
         .promo-offer-detail-text {
@@ -1133,13 +1151,6 @@ while ( have_posts() ) :
                 padding: 10px 18px;
                 justify-content: flex-start;
                 gap: 10px;
-            }
-
-            .promo-duo-bands .promo-price-ribbon {
-                right: calc((100vw - 100%) / -2);
-                bottom: -30px;
-                border-top-right-radius: 0;
-                border-bottom-right-radius: 0;
             }
 
             .promo-hero-title {
