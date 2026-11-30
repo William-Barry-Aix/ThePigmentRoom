@@ -871,17 +871,9 @@ while ( have_posts() ) :
             grid-column: 1 / -1;
             grid-row: 2;
             align-self: start;
-            justify-self: end;
-            margin: 0 calc((100% - 100vw) / 2) 0 0;
+            justify-self: center;
+            margin: 0;
             transform: translateY(-50%);
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
-        }
-
-        .promo-offer.reverse .promo-price-ribbon {
-            justify-self: start;
-            margin: 0 0 0 calc((100% - 100vw) / 2);
-            border-radius: 0 16px 16px 0;
         }
 
         .promo-price-now {
@@ -938,6 +930,20 @@ while ( have_posts() ) :
             .promo-offer-detail-text,
             .promo-offer .promo-price-ribbon {
                 grid-row: 3;
+            }
+
+            .promo-offer .promo-price-ribbon {
+                justify-self: end;
+                margin-right: calc((100% - 100vw) / 2);
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+
+            .promo-offer.reverse .promo-price-ribbon {
+                justify-self: start;
+                margin-right: 0;
+                margin-left: calc((100% - 100vw) / 2);
+                border-radius: 0 16px 16px 0;
             }
 
             .promo-offer.reverse .promo-copy {
