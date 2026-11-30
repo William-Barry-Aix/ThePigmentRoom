@@ -861,7 +861,6 @@ while ( have_posts() ) :
         }
 
         .promo-offer-lipblush .promo-title {
-            background: #fff;
             padding: 12px 16px;
             border-radius: 8px;
             display: inline-block;
