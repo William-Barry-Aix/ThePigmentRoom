@@ -864,6 +864,9 @@ while ( have_posts() ) :
 
         .promo-duo-bands .promo-price-ribbon {
             position: relative;
+            background: #fff7f0;
+            color: #4e1c06;
+            border: 2px solid #4e1c06;
             grid-column: 1;
             grid-row: 2;
             align-self: start;
@@ -872,6 +875,11 @@ while ( have_posts() ) :
             bottom: auto;
             left: auto;
             transform: translateY(-50%);
+        }
+
+        .promo-duo-bands .promo-price-was {
+            opacity: 1;
+            text-decoration-color: currentColor;
         }
 
         .promo-duo-bands .promo-duo-band-light {
