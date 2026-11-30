@@ -391,26 +391,19 @@ while ( have_posts() ) :
 
         .promo-work-badge {
             position: absolute;
-            top: 8px;
+            bottom: 8px;
+            left: 8px;
             z-index: 2;
             margin: 0;
             padding: 5px 9px;
             border-radius: 999px;
-            background: #fff7f0;
+            background: rgba(255, 247, 240, 0.85);
             color: #4e1c06;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             font-size: 0.66rem;
             font-weight: 700;
             line-height: 1;
-        }
-
-        .promo-work-badge-left {
-            left: 8px;
-        }
-
-        .promo-work-badge-right {
-            right: 8px;
         }
 
         .promo-work-lines {
