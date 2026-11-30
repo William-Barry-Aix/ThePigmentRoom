@@ -868,7 +868,7 @@ while ( have_posts() ) :
         }
 
         .promo-offer-lashlift .promo-title {
-            color: #4e1c06;
+            color: var(--promo-ink);
         }
 
         .promo-description {
