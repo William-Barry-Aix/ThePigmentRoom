@@ -561,7 +561,26 @@ while ( have_posts() ) :
         }
 
         .promo-coupon-code {
+            display: inline-block;
             color: #c6a15b;
+        }
+
+        @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+            .promo-coupon-code.is-shimmering {
+                background: linear-gradient(110deg, #c6a15b 35%, #e8cf99 43%, #fffdf4 50%, #e8cf99 57%, #c6a15b 65%);
+                background-size: 300% 100%;
+                background-position: 100% 50%;
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                animation: promo-coupon-code-shimmer 600ms ease-in-out;
+            }
+        }
+
+        @keyframes promo-coupon-code-shimmer {
+            to {
+                background-position: 0 50%;
+            }
         }
 
         .promo-coupon-dialog .promo-coupon-close {
@@ -651,6 +670,12 @@ while ( have_posts() ) :
 
             .promo-coupon-copy.is-shimmering::after {
                 animation: none;
+            }
+
+            .promo-coupon-code.is-shimmering {
+                animation: none;
+                background: none;
+                color: #c6a15b;
             }
         }
 
@@ -1322,6 +1347,7 @@ while ( have_posts() ) :
         var dialog = document.querySelector('.promo-coupon-dialog');
         var continueLink = dialog.querySelector('.promo-coupon-continue');
         var copyButton = dialog.querySelector('.promo-coupon-copy');
+        var couponCode = dialog.querySelector('.promo-coupon-code');
         var copyStatus = dialog.querySelector('.promo-coupon-status');
         var copyAttempt = 0;
         var bookingUrls = [dialog.dataset.bookingUrl, dialog.dataset.reservationUrl].map(function (url) {
@@ -1361,6 +1387,7 @@ while ( have_posts() ) :
             copyAttempt += 1;
             copyButton.textContent = 'Copier';
             copyButton.classList.remove('is-copied', 'is-shimmering');
+            couponCode.classList.remove('is-shimmering');
             copyButton.disabled = false;
             copyStatus.textContent = '';
             dialog.showModal();
@@ -1370,8 +1397,10 @@ while ( have_posts() ) :
         copyButton.addEventListener('click', function () {
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 copyButton.classList.remove('is-shimmering');
+                couponCode.classList.remove('is-shimmering');
                 void copyButton.offsetWidth;
                 copyButton.classList.add('is-shimmering');
+                couponCode.classList.add('is-shimmering');
             }
 
             var attempt = ++copyAttempt;
@@ -1383,7 +1412,7 @@ while ( have_posts() ) :
             }
 
             copyButton.disabled = true;
-            navigator.clipboard.writeText(dialog.querySelector('.promo-coupon-code').textContent).then(function () {
+            navigator.clipboard.writeText(couponCode.textContent).then(function () {
                 if (attempt !== copyAttempt) {
                     return;
                 }
@@ -1402,6 +1431,7 @@ while ( have_posts() ) :
         function clearCopyShimmer(event) {
             if (event.animationName === 'promo-coupon-shimmer' && event.pseudoElement === '::after') {
                 copyButton.classList.remove('is-shimmering');
+                couponCode.classList.remove('is-shimmering');
             }
         }
 
