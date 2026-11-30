@@ -720,18 +720,11 @@ while ( have_posts() ) :
             left: auto;
         }
 
-        .promo-offer-detail {
-            display: grid;
-            gap: 16px;
-        }
-
-        .promo-offer-detail .promo-offer {
-            margin-bottom: 0;
-        }
-
-        .promo-detail-card-text {
+        .promo-offer-detail-text {
+            grid-column: 1 / -1;
             margin: 0;
-            padding: 40px clamp(20px, 3vw, 32px) 0;
+            padding: 24px clamp(20px, 3vw, 32px);
+            border-top: 1px solid var(--promo-border);
             line-height: 1.6;
             font-size: clamp(0.98rem, 1.9vw, 1.12rem);
             color: #4e1c06;
@@ -757,8 +750,22 @@ while ( have_posts() ) :
             font-family: 'MuseoModerno', var(--primary-font), sans-serif;
         }
 
+        .promo-offer .promo-media {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .promo-offer .promo-copy {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
         .promo-offer.reverse .promo-media {
-            order: 2;
+            grid-column: 2;
+        }
+
+        .promo-offer.reverse .promo-copy {
+            grid-column: 1;
         }
 
         .promo-media {
@@ -857,9 +864,11 @@ while ( have_posts() ) :
             z-index: 3;
         }
 
-        .promo-offer.reverse .promo-price-ribbon {
-            right: auto;
-            left: -18px;
+        .promo-offer .promo-price-ribbon {
+            position: static;
+            grid-column: 1 / -1;
+            justify-self: end;
+            margin: 0 24px 24px;
         }
 
         .promo-price-now {
@@ -894,8 +903,23 @@ while ( have_posts() ) :
                 grid-template-columns: 1fr;
             }
 
+            .promo-offer .promo-media {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
             .promo-offer.reverse .promo-media {
-                order: 0;
+                grid-column: 1;
+            }
+
+            .promo-offer .promo-copy {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .promo-offer.reverse .promo-copy {
+                grid-column: 1;
+                grid-row: 2;
             }
 
             .promo-offer.reverse .promo-copy {
@@ -929,21 +953,13 @@ while ( have_posts() ) :
                 padding: 10px 18px;
                 justify-content: flex-start;
                 gap: 10px;
+            }
+
+            .promo-duo-bands .promo-price-ribbon {
                 right: calc((100vw - 100%) / -2);
                 bottom: -30px;
                 border-top-right-radius: 0;
                 border-bottom-right-radius: 0;
-            }
-
-            .promo-offer.reverse .promo-price-ribbon {
-                left: calc((100vw - 100%) / -2);
-                right: auto;
-                padding: 10px 18px;
-                justify-content: flex-end;
-                border-top-left-radius: 0;
-                border-bottom-left-radius: 0;
-                border-top-right-radius: 16px;
-                border-bottom-right-radius: 16px;
             }
 
             .promo-hero-title {
@@ -1059,43 +1075,39 @@ while ( have_posts() ) :
 
             <p class="promo-kicker">JUSTE À TEMPS POUR LES FÊTES</p>
 
-            <div class="promo-offer-detail">
-                <section class="promo-offer promo-offer-lipblush" aria-label="Offre Lipblush">
-                    <div class="promo-media">
-                        <?php if ( $lipblush_image_url ) : ?>
-                            <img src="<?php echo esc_url( $lipblush_image_url ); ?>" alt="Lipblush" loading="lazy">
-                        <?php endif; ?>
-                    </div>
-                    <div class="promo-copy">
-                        <h2 class="promo-title">Lipblush</h2>
-                        <p class="promo-description">des lèvres délicatement rosées au contour défini</p>
-                    </div>
-                    <p class="promo-price-ribbon" aria-label="Prix Lipblush">
-                        <span class="promo-price-now">500$</span>
-                        <span class="promo-price-was">550$</span>
-                    </p>
-                </section>
-                <p class="promo-detail-card-text">Technique de maquillage semi permanent qui rehausse la couleur des lèvres, redéfinit les contours et les rend plus uniformes. Un effet bonne mine sans maquillage quotidien.</p>
-            </div>
+            <section class="promo-offer promo-offer-lipblush" aria-label="Offre Lipblush">
+                <div class="promo-media">
+                    <?php if ( $lipblush_image_url ) : ?>
+                        <img src="<?php echo esc_url( $lipblush_image_url ); ?>" alt="Lipblush" loading="lazy">
+                    <?php endif; ?>
+                </div>
+                <div class="promo-copy">
+                    <h2 class="promo-title">Lipblush</h2>
+                    <p class="promo-description">des lèvres délicatement rosées au contour défini</p>
+                </div>
+                <p class="promo-offer-detail-text">Technique de maquillage semi permanent qui rehausse la couleur des lèvres, redéfinit les contours et les rend plus uniformes. Un effet bonne mine sans maquillage quotidien.</p>
+                <p class="promo-price-ribbon" aria-label="Prix Lipblush">
+                    <span class="promo-price-now">500$</span>
+                    <span class="promo-price-was">550$</span>
+                </p>
+            </section>
 
-            <div class="promo-offer-detail">
-                <section class="promo-offer promo-offer-lashlift reverse" aria-label="Offre Lash lift coréen">
-                    <div class="promo-media">
-                        <?php if ( $lashlift_image_url ) : ?>
-                            <img src="<?php echo esc_url( $lashlift_image_url ); ?>" alt="Lash lift coréen" loading="lazy">
-                        <?php endif; ?>
-                    </div>
-                    <div class="promo-copy">
-                        <h2 class="promo-title">Lash lift coréen</h2>
-                        <p class="promo-description">un regard ouvert et des cils qui semblent plus longs</p>
-                    </div>
-                    <p class="promo-price-ribbon" aria-label="Prix Lash lift coréen">
-                        <span class="promo-price-now">90$</span>
-                        <span class="promo-price-was">110$</span>
-                    </p>
-                </section>
-                <p class="promo-detail-card-text">Rehaussement de cils nouvelle génération plus doux et plus avancé . Il ouvre le regard, recourbe et colore vos cils naturels en profondeur pour un résultat impeccable à chaque matin.</p>
-            </div>
+            <section class="promo-offer promo-offer-lashlift reverse" aria-label="Offre Lash lift coréen">
+                <div class="promo-media">
+                    <?php if ( $lashlift_image_url ) : ?>
+                        <img src="<?php echo esc_url( $lashlift_image_url ); ?>" alt="Lash lift coréen" loading="lazy">
+                    <?php endif; ?>
+                </div>
+                <div class="promo-copy">
+                    <h2 class="promo-title">Lash lift coréen</h2>
+                    <p class="promo-description">un regard ouvert et des cils qui semblent plus longs</p>
+                </div>
+                <p class="promo-offer-detail-text">Rehaussement de cils nouvelle génération plus doux et plus avancé . Il ouvre le regard, recourbe et colore vos cils naturels en profondeur pour un résultat impeccable à chaque matin.</p>
+                <p class="promo-price-ribbon" aria-label="Prix Lash lift coréen">
+                    <span class="promo-price-now">90$</span>
+                    <span class="promo-price-was">110$</span>
+                </p>
+            </section>
 
             <section class="promo-duo-bands" aria-label="Informations duo">
                 <p class="promo-duo-band promo-duo-band-light">
