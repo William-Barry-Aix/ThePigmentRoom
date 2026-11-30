@@ -592,10 +592,17 @@ while ( have_posts() ) :
             margin: 0;
         }
 
+        .promo-coupon-copy:not(.is-copied) {
+            background: #cb852fe3;
+            border-color: #cb852fe3;
+            color: #4e1c06;
+        }
+
         .promo-coupon-copy.is-copied {
             border-color: transparent;
             background: transparent;
             color: #7b391a;
+            cursor: default;
         }
 
         .promo-about-content {
@@ -1267,6 +1274,7 @@ while ( have_posts() ) :
         var continueLink = dialog.querySelector('.promo-coupon-continue');
         var copyButton = dialog.querySelector('.promo-coupon-copy');
         var copyStatus = dialog.querySelector('.promo-coupon-status');
+        var copyAttempt = 0;
         var bookingUrls = [dialog.dataset.bookingUrl, dialog.dataset.reservationUrl].map(function (url) {
             return new URL(url, window.location.href);
         });
@@ -1301,14 +1309,17 @@ while ( have_posts() ) :
             continueLink.href = link.href;
             continueLink.target = link.target;
             continueLink.rel = link.rel;
+            copyAttempt += 1;
             copyButton.textContent = 'Copier';
             copyButton.classList.remove('is-copied');
+            copyButton.disabled = false;
             copyStatus.textContent = '';
             dialog.showModal();
             event.preventDefault();
         });
 
         copyButton.addEventListener('click', function () {
+            var attempt = ++copyAttempt;
             copyButton.textContent = 'Copier';
             copyButton.classList.remove('is-copied');
             if (!navigator.clipboard || !navigator.clipboard.writeText) {
@@ -1316,11 +1327,19 @@ while ( have_posts() ) :
                 return;
             }
 
+            copyButton.disabled = true;
             navigator.clipboard.writeText(dialog.querySelector('.promo-coupon-code').textContent).then(function () {
+                if (attempt !== copyAttempt) {
+                    return;
+                }
                 copyButton.textContent = 'Copié !';
                 copyButton.classList.add('is-copied');
                 copyStatus.textContent = '';
             }, function () {
+                if (attempt !== copyAttempt) {
+                    return;
+                }
+                copyButton.disabled = false;
                 copyStatus.textContent = 'Impossible de copier automatiquement. Sélectionnez et copiez le code affiché.';
             });
         });
