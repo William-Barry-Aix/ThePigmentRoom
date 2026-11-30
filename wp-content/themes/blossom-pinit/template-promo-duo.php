@@ -936,7 +936,7 @@ while ( have_posts() ) :
             }
 
             .promo-offer-detail-text {
-                border-top: 1px solid #7b391a;
+                border-top: 1px solid #cb852fe3;
             }
 
             .promo-offer .promo-price-ribbon,
