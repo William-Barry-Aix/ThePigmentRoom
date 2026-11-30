@@ -1002,7 +1002,6 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
     <section class="promo-work-intro" aria-label="<?php the_text( 'my_work_section_aria' ); ?>">
         <hr class="promo-work-divider" aria-hidden="true">
         <h2 class="promo-work-title"><?php the_text( 'my_work' ); ?></h2>
-        <p class="promo-work-subtitle"><?php the_text( 'and_some_before_after' ); ?></p>
         <p class="promo-work-tagline"><?php the_text( 'natural_results' ); ?></p>
         <hr class="promo-work-divider" aria-hidden="true">
         <div class="promo-work-row promo-work-row-lip" aria-label="<?php the_text( 'lipblush_subsection_aria' ); ?>">
