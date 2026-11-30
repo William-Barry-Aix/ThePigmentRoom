@@ -858,8 +858,13 @@ while ( have_posts() ) :
             line-height: 0.95;
             text-transform: uppercase;
             color: #4e1c06;
-            padding: clamp(24px, 4vw, 44px) clamp(24px, 4vw, 44px) 0 clamp(24px, 4vw, 44px);
+            padding: clamp(24px, 4vw, 44px) clamp(24px, 4vw, 44px) clamp(24px, 4vw, 44px) clamp(24px, 4vw, 44px);
             width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            min-height: clamp(80px, 12vw, 140px);
         }
 
         .promo-offer-lipblush .promo-title {
