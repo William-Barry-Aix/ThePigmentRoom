@@ -863,6 +863,7 @@ while ( have_posts() ) :
             display: flex;
             align-items: center;
             justify-content: center;
+            white-space: nowrap;
             min-height: clamp(80px, 12vw, 140px);
         }
 
