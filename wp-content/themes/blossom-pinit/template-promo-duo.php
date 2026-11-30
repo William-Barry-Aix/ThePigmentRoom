@@ -535,6 +535,41 @@ while ( have_posts() ) :
             color: #7b391a;
         }
 
+        .promo-coupon-dialog {
+            width: min(440px, calc(100% - 32px));
+            box-sizing: border-box;
+            padding: 32px;
+            border: 1px solid #7b391a;
+            border-radius: 22px;
+            background: #fff7f0;
+            color: #4e1c06;
+            text-align: center;
+        }
+
+        .promo-coupon-dialog::backdrop {
+            background: rgba(34, 20, 20, 0.65);
+        }
+
+        .promo-coupon-dialog h2 {
+            margin: 0 0 16px;
+            color: inherit;
+        }
+
+        .promo-coupon-dialog p {
+            margin: 0 0 24px;
+        }
+
+        .promo-coupon-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .promo-coupon-actions .promo-work-cta {
+            margin: 0;
+        }
+
         .promo-about-content {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1185,6 +1220,64 @@ while ( have_posts() ) :
                 )
             );
             ?>
+
+<dialog class="promo-coupon-dialog" aria-labelledby="promo-coupon-title" aria-describedby="promo-coupon-message"
+    data-booking-url="<?php echo esc_url( blossom_pinit_get_booking_url() ); ?>"
+    data-reservation-url="<?php echo esc_url( home_url( '/reservation/' ) ); ?>">
+    <h2 id="promo-coupon-title">Votre offre vous attend</h2>
+    <p id="promo-coupon-message">N'oubliez pas d'utiliser le code coupon <strong>OFFRE</strong> lors de votre réservation.</p>
+    <div class="promo-coupon-actions">
+        <button type="button" class="promo-coupon-close">Annuler</button>
+        <a class="promo-work-cta promo-coupon-continue" href="<?php echo esc_url( blossom_pinit_get_booking_url() ); ?>">Continuer vers la réservation</a>
+    </div>
+</dialog>
+<script>
+    (function () {
+        var dialog = document.querySelector('.promo-coupon-dialog');
+        var continueLink = dialog.querySelector('.promo-coupon-continue');
+        var bookingUrls = [dialog.dataset.bookingUrl, dialog.dataset.reservationUrl].map(function (url) {
+            return new URL(url, window.location.href);
+        });
+
+        document.addEventListener('click', function (event) {
+            var link = event.target.closest('a[href]');
+            if (!link || dialog.contains(link) || event.defaultPrevented || event.button !== 0 ||
+                event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.hasAttribute('download')) {
+                return;
+            }
+
+            var destination = new URL(link.href, window.location.href);
+            var isBookingLink = bookingUrls.some(function (bookingUrl) {
+                if (destination.origin !== bookingUrl.origin ||
+                    destination.pathname.replace(/\/+$/, '') !== bookingUrl.pathname.replace(/\/+$/, '')) {
+                    return false;
+                }
+
+                return Array.from(bookingUrl.searchParams).every(function (param) {
+                    return destination.searchParams.getAll(param[0]).indexOf(param[1]) !== -1;
+                });
+            });
+            if (!isBookingLink) {
+                return;
+            }
+
+            if (typeof dialog.showModal !== 'function') {
+                window.alert(document.getElementById('promo-coupon-message').textContent);
+                return;
+            }
+
+            continueLink.href = link.href;
+            continueLink.target = link.target;
+            continueLink.rel = link.rel;
+            dialog.showModal();
+            event.preventDefault();
+        });
+
+        dialog.querySelector('.promo-coupon-close').addEventListener('click', function () {
+            dialog.close();
+        });
+    }());
+</script>
 
 <?php
 endwhile;
