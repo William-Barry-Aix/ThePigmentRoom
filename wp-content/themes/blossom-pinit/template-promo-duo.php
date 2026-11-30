@@ -731,7 +731,7 @@ while ( have_posts() ) :
 
         .promo-detail-card-text {
             margin: 0;
-            padding: 0 clamp(20px, 3vw, 32px);
+            padding: 40px clamp(20px, 3vw, 32px) 0;
             line-height: 1.6;
             font-size: clamp(0.98rem, 1.9vw, 1.12rem);
             color: #4e1c06;
