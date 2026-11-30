@@ -667,6 +667,7 @@ while ( have_posts() ) :
             overflow: hidden;
             box-shadow: var(--promo-shadow);
             border: 1px solid var(--promo-border);
+            position: relative;
         }
 
         .promo-duo-band {
@@ -710,6 +711,13 @@ while ( have_posts() ) :
             font-size: clamp(1.35rem, 3vw, 2rem);
             line-height: 1;
             margin-bottom: 6px;
+        }
+
+        .promo-duo-bands .promo-price-ribbon {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            left: auto;
         }
 
         .promo-detail-grid {
