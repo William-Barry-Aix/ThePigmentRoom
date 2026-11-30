@@ -1109,7 +1109,7 @@ while ( have_posts() ) :
                 <h1 class="promo-hero-title">Plutôt cils ou lèvres ?</h1>
             </section>
 
-            <p class="promo-kicker">JUSTE À TEMPS POUR LES FÊTES</p>
+            <p class="promo-kicker">RESERVEZ VOTRE PLACE AVANT LES FÊTES</p>
 
             <section class="promo-offer promo-offer-lipblush" aria-label="Offre Lipblush">
                 <div class="promo-media">
