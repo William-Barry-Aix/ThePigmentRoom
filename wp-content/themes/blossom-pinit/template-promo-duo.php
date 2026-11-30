@@ -722,8 +722,9 @@ while ( have_posts() ) :
 
         .promo-offer-detail-text {
             grid-column: 1 / -1;
+            grid-row: 2;
             margin: 0;
-            padding: 24px clamp(20px, 3vw, 32px);
+            padding: 56px clamp(20px, 3vw, 32px) 24px;
             border-top: 1px solid var(--promo-border);
             line-height: 1.6;
             font-size: clamp(0.98rem, 1.9vw, 1.12rem);
@@ -796,6 +797,7 @@ while ( have_posts() ) :
 
         .promo-copy {
             padding: clamp(24px, 4vw, 44px);
+            padding-bottom: 56px;
             display: grid;
             align-content: center;
             gap: 14px;
@@ -867,15 +869,18 @@ while ( have_posts() ) :
         .promo-offer .promo-price-ribbon {
             position: static;
             grid-column: 1 / -1;
+            grid-row: 2;
+            align-self: start;
             justify-self: end;
-            margin: 0 calc((100% - 100vw) / 2) 24px 0;
+            margin: 0 calc((100% - 100vw) / 2) 0 0;
+            transform: translateY(-50%);
             border-top-right-radius: 0;
             border-bottom-right-radius: 0;
         }
 
         .promo-offer.reverse .promo-price-ribbon {
             justify-self: start;
-            margin: 0 0 24px calc((100% - 100vw) / 2);
+            margin: 0 0 0 calc((100% - 100vw) / 2);
             border-radius: 0 16px 16px 0;
         }
 
@@ -928,6 +933,11 @@ while ( have_posts() ) :
             .promo-offer.reverse .promo-copy {
                 grid-column: 1;
                 grid-row: 2;
+            }
+
+            .promo-offer-detail-text,
+            .promo-offer .promo-price-ribbon {
+                grid-row: 3;
             }
 
             .promo-offer.reverse .promo-copy {
