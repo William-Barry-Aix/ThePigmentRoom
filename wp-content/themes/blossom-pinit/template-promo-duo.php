@@ -1320,6 +1320,8 @@ while ( have_posts() ) :
                 </p>
             </section>
 
+            <a class="promo-work-cta" href="<?php echo esc_url( home_url( '/reservation/' ) ); ?>"><?php the_text( 'book_appointment' ); ?></a>
+
             <?php
             blossom_pinit_render_promo_duo_landing_tail(
                 array(
