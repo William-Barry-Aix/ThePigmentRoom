@@ -952,14 +952,14 @@ while ( have_posts() ) :
                 margin-left: 0;
             }
 
-            .promo-offer-lashlift .promo-copy {
-                text-align: right;
-                justify-items: end;
+            .promo-offer .promo-copy {
+                text-align: left;
+                justify-items: start;
             }
 
-            .promo-offer-lashlift .promo-description {
-                text-align: right;
-                margin-left: auto;
+            .promo-offer .promo-description {
+                text-align: left;
+                margin-left: 0;
             }
 
             .promo-duo-band {
