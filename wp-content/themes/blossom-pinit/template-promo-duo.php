@@ -946,7 +946,11 @@ while ( have_posts() ) :
                 order: 0;
             }
 
-            .promo-offer.reverse .promo-copy,
+            .promo-offer.reverse .promo-copy {
+                text-align: left;
+                justify-items: start;
+            }
+
             .promo-offer.reverse .promo-description {
                 text-align: left;
                 margin-left: 0;
