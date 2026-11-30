@@ -592,6 +592,12 @@ while ( have_posts() ) :
             margin: 0;
         }
 
+        .promo-coupon-copy.is-copied {
+            border-color: transparent;
+            background: #fbeee9;
+            color: #7b391a;
+        }
+
         .promo-about-content {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1296,6 +1302,7 @@ while ( have_posts() ) :
             continueLink.target = link.target;
             continueLink.rel = link.rel;
             copyButton.textContent = 'Copier';
+            copyButton.classList.remove('is-copied');
             copyStatus.textContent = '';
             dialog.showModal();
             event.preventDefault();
@@ -1303,6 +1310,7 @@ while ( have_posts() ) :
 
         copyButton.addEventListener('click', function () {
             copyButton.textContent = 'Copier';
+            copyButton.classList.remove('is-copied');
             if (!navigator.clipboard || !navigator.clipboard.writeText) {
                 copyStatus.textContent = 'Impossible de copier automatiquement. Sélectionnez et copiez le code affiché.';
                 return;
@@ -1310,6 +1318,7 @@ while ( have_posts() ) :
 
             navigator.clipboard.writeText(dialog.querySelector('.promo-coupon-code').textContent).then(function () {
                 copyButton.textContent = 'Copié !';
+                copyButton.classList.add('is-copied');
                 copyStatus.textContent = '';
             }, function () {
                 copyStatus.textContent = 'Impossible de copier automatiquement. Sélectionnez et copiez le code affiché.';
