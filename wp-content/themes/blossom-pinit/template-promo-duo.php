@@ -560,6 +560,10 @@ while ( have_posts() ) :
             margin: 0 0 24px;
         }
 
+        .promo-coupon-code {
+            color: #c6a15b;
+        }
+
         .promo-coupon-dialog .promo-coupon-close {
             position: absolute;
             top: 10px;
@@ -593,8 +597,8 @@ while ( have_posts() ) :
         }
 
         .promo-coupon-copy:not(.is-copied) {
-            background: #9b6900;
-            border-color: #9b6900;
+            background: #c6a15b;
+            border-color: #c6a15b;
             color: #fffaf0;
         }
 
