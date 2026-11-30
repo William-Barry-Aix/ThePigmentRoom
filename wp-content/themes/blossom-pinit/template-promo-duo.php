@@ -1250,7 +1250,7 @@ while ( have_posts() ) :
     <h2 id="promo-coupon-title">Votre offre vous attend</h2>
     <p id="promo-coupon-message">N'oubliez pas d'utiliser le code coupon <strong class="promo-coupon-code">cb852fe3</strong> lors de votre réservation.</p>
     <div class="promo-coupon-actions">
-        <button type="button" class="promo-work-cta promo-coupon-copy">Copier</button>
+        <button type="button" class="promo-work-cta promo-coupon-copy" aria-live="polite">Copier</button>
         <a class="promo-work-cta promo-coupon-continue" href="<?php echo esc_url( blossom_pinit_get_booking_url() ); ?>">Continuer vers la réservation</a>
     </div>
     <p class="promo-coupon-status" role="status" aria-live="polite"></p>
@@ -1259,6 +1259,7 @@ while ( have_posts() ) :
     (function () {
         var dialog = document.querySelector('.promo-coupon-dialog');
         var continueLink = dialog.querySelector('.promo-coupon-continue');
+        var copyButton = dialog.querySelector('.promo-coupon-copy');
         var copyStatus = dialog.querySelector('.promo-coupon-status');
         var bookingUrls = [dialog.dataset.bookingUrl, dialog.dataset.reservationUrl].map(function (url) {
             return new URL(url, window.location.href);
@@ -1294,19 +1295,22 @@ while ( have_posts() ) :
             continueLink.href = link.href;
             continueLink.target = link.target;
             continueLink.rel = link.rel;
+            copyButton.textContent = 'Copier';
             copyStatus.textContent = '';
             dialog.showModal();
             event.preventDefault();
         });
 
-        dialog.querySelector('.promo-coupon-copy').addEventListener('click', function () {
+        copyButton.addEventListener('click', function () {
+            copyButton.textContent = 'Copier';
             if (!navigator.clipboard || !navigator.clipboard.writeText) {
                 copyStatus.textContent = 'Impossible de copier automatiquement. Sélectionnez et copiez le code affiché.';
                 return;
             }
 
             navigator.clipboard.writeText(dialog.querySelector('.promo-coupon-code').textContent).then(function () {
-                copyStatus.textContent = 'Code copié !';
+                copyButton.textContent = 'Copié !';
+                copyStatus.textContent = '';
             }, function () {
                 copyStatus.textContent = 'Impossible de copier automatiquement. Sélectionnez et copiez le code affiché.';
             });
