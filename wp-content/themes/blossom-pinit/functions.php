@@ -1041,7 +1041,6 @@ function blossom_pinit_render_promo_duo_landing_tail( $args = array() ) {
             </div>
             <div class="promo-work-line one-landscape">
                 <figure class="promo-work-line-shot">
-                    <span class="promo-work-badge promo-work-badge-left"><?php the_text( 'before' ); ?></span>
                     <?php if ( $data['work_row2_wide_url'] ) : ?>
                         <img src="<?php echo esc_url( $data['work_row2_wide_url'] ); ?>" alt="Lipblush résultat paysage" loading="lazy">
                     <?php endif; ?>
