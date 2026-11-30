@@ -1104,7 +1104,7 @@ while ( have_posts() ) :
                     <p class="promo-description">des lèvres délicatement rosées au contour défini</p>
                 </div>
                 <p class="promo-price-ribbon" aria-label="Prix Lipblush">
-                    <span class="promo-price-now">450$</span>
+                    <span class="promo-price-now">500$</span>
                     <span class="promo-price-was">550$</span>
                 </p>
             </section>
@@ -1132,6 +1132,10 @@ while ( have_posts() ) :
                 </p>
                 <p class="promo-duo-band promo-duo-band-dark">
                     Choisissez les deux et profitez de votre retouche Lip Blush incluse (valeur de 50 $)
+                </p>                
+                <p class="promo-price-ribbon" aria-label="Prix Duo">
+                    <span class="promo-price-now">540$</span>
+                    <span class="promo-price-was">660$</span>
                 </p>
             </section>
 
