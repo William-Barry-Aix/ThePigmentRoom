@@ -552,11 +552,33 @@ while ( have_posts() ) :
 
         .promo-coupon-dialog h2 {
             margin: 0 0 16px;
+            padding: 0 24px;
             color: inherit;
         }
 
         .promo-coupon-dialog p {
             margin: 0 0 24px;
+        }
+
+        .promo-coupon-dialog .promo-coupon-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            padding: 4px 8px;
+            border: 0;
+            background: transparent;
+            color: #4e1c06;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .promo-coupon-dialog .promo-coupon-status {
+            margin: 16px 0 0;
+        }
+
+        .promo-coupon-dialog .promo-coupon-status:empty {
+            display: none;
         }
 
         .promo-coupon-actions {
@@ -1224,17 +1246,20 @@ while ( have_posts() ) :
 <dialog class="promo-coupon-dialog" aria-labelledby="promo-coupon-title" aria-describedby="promo-coupon-message"
     data-booking-url="<?php echo esc_url( blossom_pinit_get_booking_url() ); ?>"
     data-reservation-url="<?php echo esc_url( home_url( '/reservation/' ) ); ?>">
+    <button type="button" class="promo-coupon-close" aria-label="Fermer">&times;</button>
     <h2 id="promo-coupon-title">Votre offre vous attend</h2>
-    <p id="promo-coupon-message">N'oubliez pas d'utiliser le code coupon <strong>OFFRE</strong> lors de votre réservation.</p>
+    <p id="promo-coupon-message">N'oubliez pas d'utiliser le code coupon <strong class="promo-coupon-code">cb852fe3</strong> lors de votre réservation.</p>
     <div class="promo-coupon-actions">
-        <button type="button" class="promo-coupon-close">Annuler</button>
+        <button type="button" class="promo-work-cta promo-coupon-copy">Copier</button>
         <a class="promo-work-cta promo-coupon-continue" href="<?php echo esc_url( blossom_pinit_get_booking_url() ); ?>">Continuer vers la réservation</a>
     </div>
+    <p class="promo-coupon-status" role="status" aria-live="polite"></p>
 </dialog>
 <script>
     (function () {
         var dialog = document.querySelector('.promo-coupon-dialog');
         var continueLink = dialog.querySelector('.promo-coupon-continue');
+        var copyStatus = dialog.querySelector('.promo-coupon-status');
         var bookingUrls = [dialog.dataset.bookingUrl, dialog.dataset.reservationUrl].map(function (url) {
             return new URL(url, window.location.href);
         });
@@ -1269,8 +1294,22 @@ while ( have_posts() ) :
             continueLink.href = link.href;
             continueLink.target = link.target;
             continueLink.rel = link.rel;
+            copyStatus.textContent = '';
             dialog.showModal();
             event.preventDefault();
+        });
+
+        dialog.querySelector('.promo-coupon-copy').addEventListener('click', function () {
+            if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                copyStatus.textContent = 'Impossible de copier automatiquement. Sélectionnez et copiez le code affiché.';
+                return;
+            }
+
+            navigator.clipboard.writeText(dialog.querySelector('.promo-coupon-code').textContent).then(function () {
+                copyStatus.textContent = 'Code copié !';
+            }, function () {
+                copyStatus.textContent = 'Impossible de copier automatiquement. Sélectionnez et copiez le code affiché.';
+            });
         });
 
         dialog.querySelector('.promo-coupon-close').addEventListener('click', function () {
