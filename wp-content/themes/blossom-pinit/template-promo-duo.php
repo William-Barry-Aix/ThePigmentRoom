@@ -1284,7 +1284,7 @@ while ( have_posts() ) :
                 </div>
                 <p class="promo-offer-detail-text">Technique de maquillage semi permanent qui rehausse la couleur des lèvres, redéfinit les contours et les rend plus uniformes. Un effet bonne mine sans maquillage quotidien.</p>
                 <p class="promo-price-ribbon" aria-label="Prix Lipblush">
-                    <span class="promo-price-now">500$</span>
+                    <span class="promo-price-now">470$</span>
                     <span class="promo-price-was">550$</span>
                 </p>
             </section>
@@ -1312,10 +1312,10 @@ while ( have_posts() ) :
                     Le parfait combo pour sublimer votre beauté.
                 </p>
                 <p class="promo-duo-band promo-duo-band-dark">
-                    Choisissez les deux et profitez de votre retouche Lip Blush incluse (valeur de 50 $)
+                    Choisissez les deux et profitez d'un rabais de 30$ supplémentaire
                 </p>                
                 <p class="promo-price-ribbon" aria-label="Prix Duo">
-                    <span class="promo-price-now">540$</span>
+                    <span class="promo-price-now">530$</span>
                     <span class="promo-price-was">660$</span>
                 </p>
             </section>
@@ -1354,7 +1354,7 @@ while ( have_posts() ) :
     data-reservation-url="<?php echo esc_url( home_url( '/reservation/' ) ); ?>">
     <button type="button" class="promo-coupon-close" aria-label="Fermer">&times;</button>
     <h2 id="promo-coupon-title">Votre offre vous attend</h2>
-    <p id="promo-coupon-message">N'oubliez pas d'utiliser le code coupon <strong class="promo-coupon-code">cb852fe3</strong> lors de votre réservation.</p>
+    <p id="promo-coupon-message">N'oubliez pas d'utiliser le code coupon <strong class="promo-coupon-code">OFFRE</strong> lors de votre réservation.</p>
     <div class="promo-coupon-actions">
         <button type="button" class="promo-work-cta promo-coupon-copy" aria-live="polite">Copier</button>
         <a class="promo-work-cta promo-coupon-continue" href="<?php echo esc_url( blossom_pinit_get_booking_url() ); ?>">Continuer</a>
