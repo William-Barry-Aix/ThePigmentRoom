@@ -1315,7 +1315,7 @@ while ( have_posts() ) :
                     Choisissez les deux et profitez d'un rabais de 30$ supplémentaire
                 </p>                
                 <p class="promo-price-ribbon" aria-label="Prix Duo">
-                    <span class="promo-price-now">530$</span>
+                    <span class="promo-price-now">540$</span>
                     <span class="promo-price-was">660$</span>
                 </p>
             </section>
