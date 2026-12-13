@@ -12,6 +12,7 @@ class TPRLT_Settings {
 			'pixel_id'            => '',
 			'consent_cookie_name'  => '',
 			'consent_cookie_value' => '',
+			'consent_paused'      => 0,
 			'retention_days'      => 365,
 			'debug'               => 0,
 			'delete_on_uninstall' => 0,
@@ -47,6 +48,8 @@ class TPRLT_Settings {
 
 		$days                    = isset( $input['retention_days'] ) ? absint( $input['retention_days'] ) : 365;
 		$out['retention_days']   = min( 1095, max( 30, $days ) );
+
+		$out['consent_paused']      = empty( $input['consent_paused'] ) ? 0 : 1;
 
 		$out['debug']               = empty( $input['debug'] ) ? 0 : 1;
 		$out['delete_on_uninstall'] = empty( $input['delete_on_uninstall'] ) ? 0 : 1;

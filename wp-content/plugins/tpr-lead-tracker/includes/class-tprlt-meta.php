@@ -17,8 +17,13 @@ class TPRLT_Meta {
 	/**
 	 * Consent is granted only when the configured CMP cookie exists and matches
 	 * the configured value exactly or as one token of a delimited list.
+	 * While consent is paused for debugging, every request counts as granted.
 	 */
 	public static function consent_granted( array $cookies, array $settings ) {
+		if ( ! empty( $settings['consent_paused'] ) ) {
+			return true;
+		}
+
 		$name     = $settings['consent_cookie_name'] ?? '';
 		$expected = $settings['consent_cookie_value'] ?? '';
 

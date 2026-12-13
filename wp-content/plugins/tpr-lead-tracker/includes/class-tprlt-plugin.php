@@ -53,6 +53,7 @@ class TPRLT_Plugin {
 				'pixelId'            => $settings['pixel_id'],
 				'consentCookieName'  => $settings['consent_cookie_name'],
 				'consentCookieValue' => $settings['consent_cookie_value'],
+				'consentPaused'      => (bool) $settings['consent_paused'],
 				'attributionTtlDays' => 30,
 			]
 		);

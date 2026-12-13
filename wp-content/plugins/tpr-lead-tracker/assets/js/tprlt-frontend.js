@@ -57,6 +57,10 @@
 
 	// Mirrors TPRLT_Meta::consent_granted() on the server.
 	function hasConsent() {
+		if (cfg.consentPaused) {
+			return true;
+		}
+
 		if (!cfg.consentCookieName || !cfg.consentCookieValue) {
 			return false;
 		}

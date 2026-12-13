@@ -99,6 +99,13 @@ class TPRLT_Admin {
 						</td>
 					</tr>
 					<tr>
+						<th scope="row"><?php esc_html_e( 'Pause consent check', 'tpr-lead-tracker' ); ?></th>
+						<td>
+							<label><input type="checkbox" name="tprlt_settings[consent_paused]" value="1" <?php checked( $s['consent_paused'], 1 ); ?>> <?php esc_html_e( 'Treat every visitor as consented (temporary, for debugging leads).', 'tpr-lead-tracker' ); ?></label>
+							<p class="description" style="color:#b32d2e;"><?php esc_html_e( 'Warning: while on, attribution is stored and the Pixel loads without the CMP cookie, and leads are recorded as consent granted. Turn it off when done.', 'tpr-lead-tracker' ); ?></p>
+						</td>
+					</tr>
+					<tr>
 						<th scope="row"><?php esc_html_e( 'Debug logging', 'tpr-lead-tracker' ); ?></th>
 						<td>
 							<label><input type="checkbox" name="tprlt_settings[debug]" value="1" <?php checked( $s['debug'], 1 ); ?>> <?php esc_html_e( 'Log event outcomes to the PHP error log (no personal data).', 'tpr-lead-tracker' ); ?></label>

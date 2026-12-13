@@ -17,6 +17,7 @@ Requirements: WordPress 6.0+, PHP 7.4+, Amelia 9.7 (Step-by-step booking).
 | Setting | Purpose |
 |---|---|
 | Consent cookie name / value | Cookie set by the site's CMP when marketing consent is given. **Required.** If empty, consent is never granted and no attribution or Pixel is used. |
+| Pause consent check | Temporary debug switch. When on, every visitor is treated as consented (server and client), so attribution, the Pixel and `consent_status = granted` apply without the CMP cookie. Off by default. |
 | Meta Pixel ID | 8 to 20 digits. Empty disables the Pixel. |
 | Retention (days) | Leads not updated for this many days are deleted daily. Range 30 to 1095, default 365. |
 | Delete data on uninstall | Off by default. When on, uninstalling drops the leads table and options. |
