@@ -17,3 +17,8 @@
 !/wp-content/mu-plugins/blossom-pinit-photo-manager.php
 !/wp-content/mu-plugins/blossom-pinit-photo-manager/
 !/wp-content/mu-plugins/blossom-pinit-photo-manager/**
+
+# Keep the TPR Lead Tracker plugin tracked.
+!/wp-content/plugins/
+!/wp-content/plugins/tpr-lead-tracker/
+!/wp-content/plugins/tpr-lead-tracker/**

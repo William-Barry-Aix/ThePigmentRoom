@@ -1,0 +1,24 @@
+.tprlt-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 12px 0;
+}
+
+.tprlt-filters .submit {
+	margin: 0;
+}
+
+.tprlt-detail-table th {
+	width: 220px;
+	text-align: left;
+}
+
+.tprlt-actions {
+	margin-top: 16px;
+}
+
+.tprlt-muted {
+	color: #646970;
+}
