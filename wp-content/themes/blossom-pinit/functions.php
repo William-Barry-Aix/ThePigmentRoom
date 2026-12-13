@@ -592,7 +592,7 @@ function blossom_pinit_render_social_links() {
     $social_links = array(
         array(
             'image' => 'facebook-svgrepo-com.svg',
-            'link'  => 'https://www.facebook.com/',
+            'link'  => 'https://www.facebook.com/profile.php?id=61584902351998',
             'label' => 'Facebook',
         ),
         array(
