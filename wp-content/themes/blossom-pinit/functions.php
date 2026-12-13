@@ -600,11 +600,11 @@ function blossom_pinit_render_social_links() {
             'link'  => 'https://www.instagram.com/the_pigment_room/',
             'label' => 'Instagram',
         ),
-        array(
-            'image' => 'tiktok-logo-thin-svgrepo-com (2).svg',
-            'link'  => 'https://www.tiktok.com/',
-            'label' => 'TikTok',
-        ),
+        // array(
+        //     'image' => 'tiktok-logo-thin-svgrepo-com (2).svg',
+        //     'link'  => 'https://www.tiktok.com/',
+        //     'label' => 'TikTok',
+        // ),
     );
 
     echo '<div class="social-networks social-image-links"><ul>';
